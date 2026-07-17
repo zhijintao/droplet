@@ -26,7 +26,7 @@ public static class DbInitializer
         typeof(RecipeItem),
         typeof(RealtimeData),
         typeof(HistoryData),
-        typeof(ProductionDaily),
+        typeof(ExperimentData),
         typeof(AlarmDefinition),
         typeof(AlarmRecord)
     };
@@ -99,9 +99,9 @@ public static class DbInitializer
         {
             var roles = new List<SysRole>
             {
-                new SysRole { RoleCode = "Admin",    RoleName = "管理员", Sort = 1, Remark = "系统超级管理员，全部权限" },
-                new SysRole { RoleCode = "Engineer", RoleName = "工程师", Sort = 2, Remark = "工程配置权限" },
-                new SysRole { RoleCode = "Operator", RoleName = "操作员", Sort = 3, Remark = "仅基础操作权限" }
+                new SysRole { RoleCode = "Admin",    RoleName = "实验管理员", Sort = 1, Remark = "液滴实验系统超级管理员，全部权限" },
+                new SysRole { RoleCode = "Engineer", RoleName = "实验工程师", Sort = 2, Remark = "液滴实验配置与调试权限" },
+                new SysRole { RoleCode = "Operator", RoleName = "实验操作员", Sort = 3, Remark = "液滴实验基础操作权限" }
             };
             db.Insertable(roles).ExecuteCommand();
             _logger.Info("[DB] 种子数据：3 个角色已插入。");
@@ -113,9 +113,9 @@ public static class DbInitializer
             var perms = new List<SysPermission>
             {
                 // 菜单权限
-                new SysPermission { PermCode = "menu_dashboard",     PermName = "大屏看板",    PermType = 1, Sort = 1 },
+                new SysPermission { PermCode = "menu_dashboard",     PermName = "实验大屏",    PermType = 1, Sort = 1 },
                 new SysPermission { PermCode = "menu_realtime",      PermName = "实时趋势",    PermType = 1, Sort = 2 },
-                new SysPermission { PermCode = "menu_history",       PermName = "历史查询",    PermType = 1, Sort = 3 },
+                new SysPermission { PermCode = "menu_history",       PermName = "实验历史",    PermType = 1, Sort = 3 },
                 new SysPermission { PermCode = "menu_recipe",        PermName = "配方管理",    PermType = 1, Sort = 4 },
                 new SysPermission { PermCode = "menu_alarm",         PermName = "报警管理",    PermType = 1, Sort = 5 },
                 new SysPermission { PermCode = "menu_user",          PermName = "用户管理",    PermType = 1, Sort = 6 },
@@ -175,57 +175,69 @@ public static class DbInitializer
                 UserName = "admin",
                 Password = hashed,
                 Salt = salt,
-                RealName = "系统管理员",
+                RealName = "液滴实验管理员",
                 RoleId = adminRole.Id,
                 Phone = "13800000000",
-                Email = "admin@industrial.local",
+                Email = "admin@dropletexperiment.local",
                 Status = 1,
                 CreateTime = DateTime.Now,
-                Remark = "默认超级管理员（admin/123456）"
+                Remark = "液滴实验系统默认管理员（admin/123456）"
             }).ExecuteCommand();
 
             _logger.Info("[DB] 种子数据：默认管理员 admin/123456 已创建。");
         }
 
-        // 5. 默认报警定义示例
+        // 5. 液滴实验报警定义示例
         if (!db.Queryable<AlarmDefinition>().Any())
         {
             db.Insertable(new List<AlarmDefinition>
             {
-                new AlarmDefinition { AlarmCode = "TEMP_HIGH",    AlarmDesc = "温度过高报警", TagCode = "temperature", Address = "M10.0", Level = 3 },
-                new AlarmDefinition { AlarmCode = "PRESS_LOW",    AlarmDesc = "压力过低报警", TagCode = "pressure",    Address = "M10.1", Level = 2 },
-                new AlarmDefinition { AlarmCode = "MOTOR_FAULT",  AlarmDesc = "电机故障报警", TagCode = "motor_status", Address = "M10.2", Level = 3 },
-                new AlarmDefinition { AlarmCode = "EMERGENCY",    AlarmDesc = "急停按下",     TagCode = "estop",       Address = "M10.3", Level = 3 }
+                new AlarmDefinition { AlarmCode = "ALM_TEMP_HIGH",     AlarmDesc = "温度超上限",     TagCode = "temperature", Address = "M10.0", Level = 3 },
+                new AlarmDefinition { AlarmCode = "ALM_TEMP_LOW",      AlarmDesc = "温度低于下限",   TagCode = "temperature", Address = "M10.1", Level = 2 },
+                new AlarmDefinition { AlarmCode = "ALM_PRESS_HIGH",    AlarmDesc = "压力超上限",     TagCode = "pressure",    Address = "M10.2", Level = 3 },
+                new AlarmDefinition { AlarmCode = "ALM_FLOW_HIGH",     AlarmDesc = "流量超上限",     TagCode = "flow",        Address = "M10.3", Level = 2 },
+                new AlarmDefinition { AlarmCode = "ALM_LEVEL_HIGH",    AlarmDesc = "液位超上限",     TagCode = "level",       Address = "M10.4", Level = 3 },
+                new AlarmDefinition { AlarmCode = "ALM_LEVEL_LOW",     AlarmDesc = "液位低于下限",   TagCode = "level",       Address = "M10.5", Level = 2 },
+                new AlarmDefinition { AlarmCode = "ALM_HEATING_ERROR", AlarmDesc = "加热模块异常",   TagCode = null,          Address = "M10.6", Level = 3 },
+                new AlarmDefinition { AlarmCode = "ALM_ESTOP",         AlarmDesc = "急停按下",       TagCode = null,          Address = "M10.7", Level = 3 }
             }).ExecuteCommand();
-            _logger.Info("[DB] 种子数据：默认报警定义已插入。");
+            _logger.Info("[DB] 种子数据：液滴实验报警定义已插入。");
         }
 
-        // 6. 实时点位示例
+        // 6. 液滴实验实时点位示例
         if (!db.Queryable<RealtimeData>().Any())
         {
             db.Insertable(new List<RealtimeData>
             {
-                new RealtimeData { TagCode = "temperature", TagName = "温度", Address = "DB1.DBD0",  DataType = "Float",  Unit = "℃",  Value = "0" },
-                new RealtimeData { TagCode = "pressure",    TagName = "压力", Address = "DB1.DBD4",  DataType = "Float",  Unit = "MPa",Value = "0" },
-                new RealtimeData { TagCode = "speed",       TagName = "转速", Address = "DB1.DBW8",  DataType = "Int16",  Unit = "rpm",Value = "0" },
-                new RealtimeData { TagCode = "count",       TagName = "产量", Address = "DB1.DBD10", DataType = "Int32",  Unit = "个", Value = "0" },
-                new RealtimeData { TagCode = "motor_status",TagName = "电机状态", Address = "M10.2",  DataType = "Bool",   Unit = "",   Value = "0" }
+                new RealtimeData { TagCode = "temperature", TagName = "温度",    Address = "DB1.DBD0",  DataType = "Float",  Unit = "℃",     Value = "25.0" },
+                new RealtimeData { TagCode = "pressure",    TagName = "压力",    Address = "DB1.DBD4",  DataType = "Float",  Unit = "MPa",   Value = "0.0" },
+                new RealtimeData { TagCode = "flow",        TagName = "流量",    Address = "DB1.DBD8",  DataType = "Float",  Unit = "L/min", Value = "0.0" },
+                new RealtimeData { TagCode = "level",       TagName = "液位",    Address = "DB1.DBD12", DataType = "Float",  Unit = "%",     Value = "0.0" },
+                new RealtimeData { TagCode = "laser_power", TagName = "激光功率",Address = "DB1.DBD16", DataType = "Float",  Unit = "W",     Value = "0.0" },
+                new RealtimeData { TagCode = "spray_flow",  TagName = "喷射流量",Address = "DB1.DBD20", DataType = "Float",  Unit = "L/min", Value = "0.0" },
+                new RealtimeData { TagCode = "heating",     TagName = "加热状态",Address = "M10.0",     DataType = "Bool",   Unit = "",      Value = "False" },
+                new RealtimeData { TagCode = "spray",       TagName = "喷射状态",Address = "M10.1",     DataType = "Bool",   Unit = "",      Value = "False" },
+                new RealtimeData { TagCode = "sync",        TagName = "同步触发",Address = "M10.2",     DataType = "Bool",   Unit = "",      Value = "False" }
             }).ExecuteCommand();
-            _logger.Info("[DB] 种子数据：实时点位已插入。");
+            _logger.Info("[DB] 种子数据：液滴实验实时点位已插入。");
         }
 
-        // 7. 产量统计示例
-        if (!db.Queryable<ProductionDaily>().Any())
+        // 7. 实验数据示例
+        if (!db.Queryable<ExperimentData>().Any())
         {
-            db.Insertable(new ProductionDaily
+            db.Insertable(new ExperimentData
             {
                 RecordDate = DateTime.Today,
-                LineCode = "L01",
-                PlanCount = 10000,
-                ActualCount = 0,
-                QualifiedCount = 0,
-                DefectCount = 0
+                ExperimentName = "液滴实验-001",
+                LaserPower = 0,
+                SprayFlow = 0,
+                Temperature = 25.0f,
+                Pressure = 0.0f,
+                FlowRate = 0.0f,
+                LiquidLevel = 0.0f,
+                UpdateTime = DateTime.Now
             }).ExecuteCommand();
+            _logger.Info("[DB] 种子数据：实验数据已插入。");
         }
 
         // 8. 模拟报警记录（用于大屏看板展示）
@@ -234,50 +246,59 @@ public static class DbInitializer
             var now = DateTime.Now;
             db.Insertable(new List<AlarmRecord>
             {
-                new AlarmRecord { AlarmCode = "TEMP_HIGH", AlarmDesc = "温度过高报警", CurrentValue = "78.5", Level = 3, TriggerTime = now.AddMinutes(-5), State = 0 },
-                new AlarmRecord { AlarmCode = "PRESS_LOW", AlarmDesc = "压力过低报警", CurrentValue = "0.8", Level = 2, TriggerTime = now.AddMinutes(-12), State = 1, AckTime = now.AddMinutes(-10), AckBy = "admin" },
-                new AlarmRecord { AlarmCode = "MOTOR_FAULT", AlarmDesc = "电机故障报警", CurrentValue = "0", Level = 3, TriggerTime = now.AddMinutes(-25), State = 2, AckTime = now.AddMinutes(-23), AckBy = "admin", RecoverTime = now.AddMinutes(-15) },
-                new AlarmRecord { AlarmCode = "EMERGENCY", AlarmDesc = "急停按下", CurrentValue = "1", Level = 3, TriggerTime = now.AddMinutes(-35), State = 2, AckTime = now.AddMinutes(-34), AckBy = "admin", RecoverTime = now.AddMinutes(-30) },
-                new AlarmRecord { AlarmCode = "TEMP_HIGH", AlarmDesc = "温度过高报警", CurrentValue = "82.3", Level = 3, TriggerTime = now.AddMinutes(-45), State = 1, AckTime = now.AddMinutes(-40), AckBy = "engineer" }
+                new AlarmRecord { AlarmCode = "ALM_TEMP_HIGH", AlarmDesc = "温度超上限", CurrentValue = "78.5", Level = 3, TriggerTime = now.AddMinutes(-5), State = 0 },
+                new AlarmRecord { AlarmCode = "ALM_PRESS_HIGH", AlarmDesc = "压力超上限", CurrentValue = "2.8", Level = 3, TriggerTime = now.AddMinutes(-12), State = 1, AckTime = now.AddMinutes(-10), AckBy = "admin" },
+                new AlarmRecord { AlarmCode = "ALM_LEVEL_HIGH", AlarmDesc = "液位超上限", CurrentValue = "95", Level = 3, TriggerTime = now.AddMinutes(-25), State = 2, AckTime = now.AddMinutes(-23), AckBy = "admin", RecoverTime = now.AddMinutes(-15) },
+                new AlarmRecord { AlarmCode = "ALM_ESTOP", AlarmDesc = "急停按下", CurrentValue = "1", Level = 3, TriggerTime = now.AddMinutes(-35), State = 2, AckTime = now.AddMinutes(-34), AckBy = "admin", RecoverTime = now.AddMinutes(-30) },
+                new AlarmRecord { AlarmCode = "ALM_FLOW_HIGH", AlarmDesc = "流量超上限", CurrentValue = "8.5", Level = 2, TriggerTime = now.AddMinutes(-45), State = 1, AckTime = now.AddMinutes(-40), AckBy = "engineer" }
             }).ExecuteCommand();
             _logger.Info("[DB] 种子数据：模拟报警记录已插入。");
         }
 
-        // 9. 模拟配方数据
+        // 9. 加热液滴碰撞实验配方数据
         if (!db.Queryable<Recipe>().Any())
         {
-            // 插入配方主表（逐个插入以获取 ID）
-            int recipeAId = db.Insertable(new Recipe { RecipeCode = "RECIPE_A001", RecipeName = "标准工艺配方A", ProductType = "产品A", Version = "V1.0", DbBlock = 1, StartByte = 0, Status = 1, CreateBy = "admin", CreateTime = DateTime.Now, Remark = "标准产品A的生产工艺参数" }).ExecuteReturnIdentity();
-            int recipeBId = db.Insertable(new Recipe { RecipeCode = "RECIPE_B001", RecipeName = "标准工艺配方B", ProductType = "产品B", Version = "V1.0", DbBlock = 1, StartByte = 100, Status = 1, CreateBy = "admin", CreateTime = DateTime.Now, Remark = "标准产品B的生产工艺参数" }).ExecuteReturnIdentity();
-            int recipeA2Id = db.Insertable(new Recipe { RecipeCode = "RECIPE_A002", RecipeName = "高速工艺配方A", ProductType = "产品A", Version = "V2.0", DbBlock = 1, StartByte = 200, Status = 1, CreateBy = "admin", CreateTime = DateTime.Now, Remark = "高速模式下产品A的工艺参数" }).ExecuteReturnIdentity();
+            int recipeAId = db.Insertable(new Recipe { RecipeCode = "RECIPE_DROP01", RecipeName = "常温蒸馏水碰撞配方", ProductType = "蒸馏水", Version = "V1.0", DbBlock = 1, StartByte = 0, Status = 1, CreateBy = "admin", CreateTime = DateTime.Now, Remark = "常温蒸馏水液滴碰撞实验标准参数" }).ExecuteReturnIdentity();
+            int recipeBId = db.Insertable(new Recipe { RecipeCode = "RECIPE_DROP02", RecipeName = "加热乙醇碰撞配方", ProductType = "乙醇溶液", Version = "V1.0", DbBlock = 1, StartByte = 100, Status = 1, CreateBy = "admin", CreateTime = DateTime.Now, Remark = "加热乙醇溶液液滴碰撞实验参数" }).ExecuteReturnIdentity();
+            int recipeCId = db.Insertable(new Recipe { RecipeCode = "RECIPE_DROP03", RecipeName = "高温甘油碰撞配方", ProductType = "甘油溶液", Version = "V1.0", DbBlock = 1, StartByte = 200, Status = 1, CreateBy = "admin", CreateTime = DateTime.Now, Remark = "高温甘油液滴碰撞实验参数" }).ExecuteReturnIdentity();
 
-            // 插入配方明细项
             var items = new List<RecipeItem>();
             
-            // 配方A001 明细
-            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "设定温度", ItemCode = "SET_TEMP", DataType = "Float", Offset = 0, Value = "65.0", Unit = "℃", MinValue = "40", MaxValue = "80", Sort = 1 });
-            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "设定压力", ItemCode = "SET_PRESS", DataType = "Float", Offset = 4, Value = "1.5", Unit = "MPa", MinValue = "0.5", MaxValue = "2.5", Sort = 2 });
-            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "运行速度", ItemCode = "SET_SPEED", DataType = "Int16", Offset = 8, Value = "1200", Unit = "rpm", MinValue = "500", MaxValue = "2000", Sort = 3 });
-            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "加热功率", ItemCode = "HEAT_PWR", DataType = "Int32", Offset = 10, Value = "1500", Unit = "W", MinValue = "500", MaxValue = "3000", Sort = 4 });
-            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "保温时间", ItemCode = "HOLD_TIME", DataType = "Int32", Offset = 14, Value = "300", Unit = "s", MinValue = "60", MaxValue = "600", Sort = 5 });
-            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "冷却开关", ItemCode = "COOL_ON", DataType = "Bool", Offset = 18, BitOffset = 0, Value = "true", Sort = 6 });
+            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "碰撞速度", ItemCode = "IMPACT_VEL", DataType = "Float", Offset = 0, Value = "5.0", Unit = "m/s", MinValue = "1.0", MaxValue = "15.0", Sort = 1 });
+            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "液滴直径", ItemCode = "DROPLET_DIA", DataType = "Float", Offset = 4, Value = "0.5", Unit = "mm", MinValue = "0.1", MaxValue = "2.0", Sort = 2 });
+            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "目标温度", ItemCode = "SET_TEMP", DataType = "Float", Offset = 8, Value = "25", Unit = "℃", MinValue = "15", MaxValue = "40", Sort = 3 });
+            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "目标压力", ItemCode = "SET_PRESS", DataType = "Float", Offset = 12, Value = "0.8", Unit = "MPa", MinValue = "0.3", MaxValue = "1.5", Sort = 4 });
+            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "碰撞角度", ItemCode = "IMPACT_ANGLE", DataType = "Float", Offset = 16, Value = "90", Unit = "°", MinValue = "15", MaxValue = "180", Sort = 5 });
+            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "液位上限", ItemCode = "LEVEL_MAX", DataType = "Float", Offset = 20, Value = "80", Unit = "%", MinValue = "50", MaxValue = "95", Sort = 6 });
+            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "加热开关", ItemCode = "HEAT_ON", DataType = "Bool", Offset = 24, BitOffset = 0, Value = "false", Sort = 7 });
+            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "喷射开关", ItemCode = "SPRAY_ON", DataType = "Bool", Offset = 24, BitOffset = 1, Value = "true", Sort = 8 });
+            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "同步触发", ItemCode = "SYNC_ON", DataType = "Bool", Offset = 24, BitOffset = 2, Value = "true", Sort = 9 });
+            items.Add(new RecipeItem { RecipeId = recipeAId, ItemName = "实验时长", ItemCode = "EXPT_DURATION", DataType = "Int32", Offset = 28, Value = "300", Unit = "s", MinValue = "60", MaxValue = "3600", Sort = 10 });
             
-            // 配方B001 明细
-            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "设定温度", ItemCode = "SET_TEMP", DataType = "Float", Offset = 100, Value = "72.0", Unit = "℃", MinValue = "50", MaxValue = "90", Sort = 1 });
-            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "设定压力", ItemCode = "SET_PRESS", DataType = "Float", Offset = 104, Value = "1.8", Unit = "MPa", MinValue = "0.8", MaxValue = "3.0", Sort = 2 });
-            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "运行速度", ItemCode = "SET_SPEED", DataType = "Int16", Offset = 108, Value = "1500", Unit = "rpm", MinValue = "800", MaxValue = "2500", Sort = 3 });
-            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "搅拌速度", ItemCode = "STIR_SPEED", DataType = "Int16", Offset = 110, Value = "800", Unit = "rpm", MinValue = "300", MaxValue = "1200", Sort = 4 });
-            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "反应时间", ItemCode = "REACT_TIME", DataType = "Int32", Offset = 112, Value = "600", Unit = "s", MinValue = "120", MaxValue = "1200", Sort = 5 });
+            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "碰撞速度", ItemCode = "IMPACT_VEL", DataType = "Float", Offset = 100, Value = "6.5", Unit = "m/s", MinValue = "1.0", MaxValue = "15.0", Sort = 1 });
+            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "液滴直径", ItemCode = "DROPLET_DIA", DataType = "Float", Offset = 104, Value = "0.4", Unit = "mm", MinValue = "0.1", MaxValue = "2.0", Sort = 2 });
+            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "目标温度", ItemCode = "SET_TEMP", DataType = "Float", Offset = 108, Value = "75", Unit = "℃", MinValue = "50", MaxValue = "120", Sort = 3 });
+            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "目标压力", ItemCode = "SET_PRESS", DataType = "Float", Offset = 112, Value = "1.2", Unit = "MPa", MinValue = "0.5", MaxValue = "2.0", Sort = 4 });
+            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "碰撞角度", ItemCode = "IMPACT_ANGLE", DataType = "Float", Offset = 116, Value = "60", Unit = "°", MinValue = "15", MaxValue = "180", Sort = 5 });
+            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "液位上限", ItemCode = "LEVEL_MAX", DataType = "Float", Offset = 120, Value = "75", Unit = "%", MinValue = "50", MaxValue = "95", Sort = 6 });
+            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "加热开关", ItemCode = "HEAT_ON", DataType = "Bool", Offset = 124, BitOffset = 0, Value = "true", Sort = 7 });
+            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "喷射开关", ItemCode = "SPRAY_ON", DataType = "Bool", Offset = 124, BitOffset = 1, Value = "true", Sort = 8 });
+            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "同步触发", ItemCode = "SYNC_ON", DataType = "Bool", Offset = 124, BitOffset = 2, Value = "true", Sort = 9 });
+            items.Add(new RecipeItem { RecipeId = recipeBId, ItemName = "实验时长", ItemCode = "EXPT_DURATION", DataType = "Int32", Offset = 128, Value = "600", Unit = "s", MinValue = "60", MaxValue = "3600", Sort = 10 });
             
-            // 配方A002 明细（高速模式）
-            items.Add(new RecipeItem { RecipeId = recipeA2Id, ItemName = "设定温度", ItemCode = "SET_TEMP", DataType = "Float", Offset = 200, Value = "70.0", Unit = "℃", MinValue = "50", MaxValue = "85", Sort = 1 });
-            items.Add(new RecipeItem { RecipeId = recipeA2Id, ItemName = "设定压力", ItemCode = "SET_PRESS", DataType = "Float", Offset = 204, Value = "2.0", Unit = "MPa", MinValue = "1.0", MaxValue = "3.0", Sort = 2 });
-            items.Add(new RecipeItem { RecipeId = recipeA2Id, ItemName = "运行速度", ItemCode = "SET_SPEED", DataType = "Int16", Offset = 208, Value = "1800", Unit = "rpm", MinValue = "1000", MaxValue = "2500", Sort = 3 });
-            items.Add(new RecipeItem { RecipeId = recipeA2Id, ItemName = "加热功率", ItemCode = "HEAT_PWR", DataType = "Int32", Offset = 210, Value = "2500", Unit = "W", MinValue = "1000", MaxValue = "4000", Sort = 4 });
-            items.Add(new RecipeItem { RecipeId = recipeA2Id, ItemName = "冷却强度", ItemCode = "COOL_INT", DataType = "Int16", Offset = 214, Value = "80", Unit = "%", MinValue = "20", MaxValue = "100", Sort = 5 });
+            items.Add(new RecipeItem { RecipeId = recipeCId, ItemName = "碰撞速度", ItemCode = "IMPACT_VEL", DataType = "Float", Offset = 200, Value = "4.0", Unit = "m/s", MinValue = "1.0", MaxValue = "15.0", Sort = 1 });
+            items.Add(new RecipeItem { RecipeId = recipeCId, ItemName = "液滴直径", ItemCode = "DROPLET_DIA", DataType = "Float", Offset = 204, Value = "0.6", Unit = "mm", MinValue = "0.1", MaxValue = "2.0", Sort = 2 });
+            items.Add(new RecipeItem { RecipeId = recipeCId, ItemName = "目标温度", ItemCode = "SET_TEMP", DataType = "Float", Offset = 208, Value = "100", Unit = "℃", MinValue = "60", MaxValue = "150", Sort = 3 });
+            items.Add(new RecipeItem { RecipeId = recipeCId, ItemName = "目标压力", ItemCode = "SET_PRESS", DataType = "Float", Offset = 212, Value = "1.5", Unit = "MPa", MinValue = "0.5", MaxValue = "2.5", Sort = 4 });
+            items.Add(new RecipeItem { RecipeId = recipeCId, ItemName = "碰撞角度", ItemCode = "IMPACT_ANGLE", DataType = "Float", Offset = 216, Value = "45", Unit = "°", MinValue = "15", MaxValue = "180", Sort = 5 });
+            items.Add(new RecipeItem { RecipeId = recipeCId, ItemName = "液位上限", ItemCode = "LEVEL_MAX", DataType = "Float", Offset = 220, Value = "70", Unit = "%", MinValue = "50", MaxValue = "95", Sort = 6 });
+            items.Add(new RecipeItem { RecipeId = recipeCId, ItemName = "加热开关", ItemCode = "HEAT_ON", DataType = "Bool", Offset = 224, BitOffset = 0, Value = "true", Sort = 7 });
+            items.Add(new RecipeItem { RecipeId = recipeCId, ItemName = "喷射开关", ItemCode = "SPRAY_ON", DataType = "Bool", Offset = 224, BitOffset = 1, Value = "true", Sort = 8 });
+            items.Add(new RecipeItem { RecipeId = recipeCId, ItemName = "同步触发", ItemCode = "SYNC_ON", DataType = "Bool", Offset = 224, BitOffset = 2, Value = "true", Sort = 9 });
+            items.Add(new RecipeItem { RecipeId = recipeCId, ItemName = "实验时长", ItemCode = "EXPT_DURATION", DataType = "Int32", Offset = 228, Value = "900", Unit = "s", MinValue = "60", MaxValue = "3600", Sort = 10 });
 
             db.Insertable(items).ExecuteCommand();
-            _logger.Info("[DB] 种子数据：模拟配方数据已插入。");
+            _logger.Info("[DB] 种子数据：加热液滴碰撞实验配方数据已插入。");
         }
     }
 }

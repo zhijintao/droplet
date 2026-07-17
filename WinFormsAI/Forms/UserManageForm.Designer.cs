@@ -14,338 +14,445 @@ partial class UserManageForm
 
     private void InitializeComponent()
     {
-        this.components = new System.ComponentModel.Container();
-        this.dgv = new System.Windows.Forms.DataGridView();
-        this.colId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colUserName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colRealName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colRoleName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colPhone = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colLastLogin = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.panelRight = new System.Windows.Forms.Panel();
-        this.grpEdit = new System.Windows.Forms.GroupBox();
-        this.lblId = new System.Windows.Forms.Label();
-        this.lblIdValue = new System.Windows.Forms.Label();
-        this.lblUserName = new System.Windows.Forms.Label();
-        this.txtUserName = new System.Windows.Forms.TextBox();
-        this.lblRealName = new System.Windows.Forms.Label();
-        this.txtRealName = new System.Windows.Forms.TextBox();
-        this.lblRole = new System.Windows.Forms.Label();
-        this.cmbRole = new System.Windows.Forms.ComboBox();
-        this.lblPhone = new System.Windows.Forms.Label();
-        this.txtPhone = new System.Windows.Forms.TextBox();
-        this.lblEmail = new System.Windows.Forms.Label();
-        this.txtEmail = new System.Windows.Forms.TextBox();
-        this.lblRemark = new System.Windows.Forms.Label();
-        this.txtRemark = new System.Windows.Forms.TextBox();
-        this.chkStatus = new System.Windows.Forms.CheckBox();
-        this.btnAdd = new System.Windows.Forms.Button();
-        this.btnUpdate = new System.Windows.Forms.Button();
-        this.btnReset = new System.Windows.Forms.Button();
-        this.btnDelete = new System.Windows.Forms.Button();
-        ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
-        this.panelRight.SuspendLayout();
-        this.grpEdit.SuspendLayout();
-        this.SuspendLayout();
-        //
+        DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+        dgv = new DataGridView();
+        colId = new DataGridViewTextBoxColumn();
+        colUserName = new DataGridViewTextBoxColumn();
+        colRealName = new DataGridViewTextBoxColumn();
+        colRoleName = new DataGridViewTextBoxColumn();
+        colPhone = new DataGridViewTextBoxColumn();
+        colStatus = new DataGridViewTextBoxColumn();
+        colLastLogin = new DataGridViewTextBoxColumn();
+        panelRight = new Panel();
+        grpEdit = new GroupBox();
+        lblId = new Label();
+        lblIdValue = new Label();
+        lblUserName = new Label();
+        txtUserName = new TextBox();
+        lblRealName = new Label();
+        txtRealName = new TextBox();
+        lblRole = new Label();
+        cmbRole = new ComboBox();
+        lblPhone = new Label();
+        txtPhone = new TextBox();
+        lblEmail = new Label();
+        txtEmail = new TextBox();
+        lblRemark = new Label();
+        txtRemark = new TextBox();
+        chkStatus = new CheckBox();
+        btnAdd = new Button();
+        btnUpdate = new Button();
+        btnReset = new Button();
+        btnDelete = new Button();
+        ((System.ComponentModel.ISupportInitialize)dgv).BeginInit();
+        panelRight.SuspendLayout();
+        grpEdit.SuspendLayout();
+        SuspendLayout();
+        // 
         // dgv
-        //
-        this.dgv.AllowUserToAddRows = false;
-        this.dgv.BackgroundColor = Color.FromArgb(40, 45, 65);
-        this.dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        this.dgv.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colId, this.colUserName, this.colRealName, this.colRoleName, this.colPhone, this.colStatus, this.colLastLogin });
-        this.dgv.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.dgv.ReadOnly = true;
-        this.dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-        this.dgv.ForeColor = Color.White;
-        this.dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(50, 60, 90);
-        this.dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.LightSkyBlue;
-        this.dgv.RowTemplate.DefaultCellStyle.BackColor = Color.FromArgb(40, 45, 65);
-        this.dgv.RowTemplate.DefaultCellStyle.ForeColor = Color.White;
-        this.dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(35, 40, 60);
-        this.dgv.SelectionChanged += new System.EventHandler(this.dgv_SelectionChanged);
-        //
+        // 
+        dgv.AllowUserToAddRows = false;
+        dataGridViewCellStyle1.BackColor = Color.FromArgb(35, 40, 60);
+        dgv.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+        dgv.BackgroundColor = Color.FromArgb(40, 45, 65);
+        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle2.BackColor = Color.FromArgb(50, 60, 90);
+        dataGridViewCellStyle2.Font = new Font("Microsoft YaHei UI", 9F);
+        dataGridViewCellStyle2.ForeColor = Color.LightSkyBlue;
+        dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+        dgv.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+        dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dgv.Columns.AddRange(new DataGridViewColumn[] { colId, colUserName, colRealName, colRoleName, colPhone, colStatus, colLastLogin });
+        dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle3.BackColor = SystemColors.Window;
+        dataGridViewCellStyle3.Font = new Font("Microsoft YaHei UI", 9F);
+        dataGridViewCellStyle3.ForeColor = Color.White;
+        dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+        dgv.DefaultCellStyle = dataGridViewCellStyle3;
+        dgv.Dock = DockStyle.Fill;
+        dgv.Location = new Point(0, 0);
+        dgv.Margin = new Padding(6, 5, 6, 5);
+        dgv.Name = "dgv";
+        dgv.ReadOnly = true;
+        dgv.RowHeadersWidth = 72;
+        dgv.RowTemplate.DefaultCellStyle.BackColor = Color.FromArgb(40, 45, 65);
+        dgv.RowTemplate.DefaultCellStyle.ForeColor = Color.White;
+        dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        dgv.Size = new Size(1746, 1186);
+        dgv.TabIndex = 0;
+        dgv.SelectionChanged += dgv_SelectionChanged;
+        // 
         // colId
-        //
-        this.colId.HeaderText = "ID"; this.colId.DataPropertyName = "Id"; this.colId.Width = 50;
-        //
+        // 
+        colId.DataPropertyName = "Id";
+        colId.HeaderText = "ID";
+        colId.MinimumWidth = 9;
+        colId.Name = "colId";
+        colId.ReadOnly = true;
+        colId.Width = 50;
+        // 
         // colUserName
-        //
-        this.colUserName.HeaderText = "用户名"; this.colUserName.DataPropertyName = "UserName"; this.colUserName.Width = 120;
-        //
+        // 
+        colUserName.DataPropertyName = "UserName";
+        colUserName.HeaderText = "用户名";
+        colUserName.MinimumWidth = 9;
+        colUserName.Name = "colUserName";
+        colUserName.ReadOnly = true;
+        colUserName.Width = 250;
+        // 
         // colRealName
-        //
-        this.colRealName.HeaderText = "姓名"; this.colRealName.DataPropertyName = "RealName"; this.colRealName.Width = 110;
-        //
+        // 
+        colRealName.DataPropertyName = "RealName";
+        colRealName.HeaderText = "姓名";
+        colRealName.MinimumWidth = 9;
+        colRealName.Name = "colRealName";
+        colRealName.ReadOnly = true;
+        colRealName.Width = 300;
+        // 
         // colRoleName
-        //
-        this.colRoleName.HeaderText = "角色"; this.colRoleName.DataPropertyName = "RoleName"; this.colRoleName.Width = 100;
-        //
+        // 
+        colRoleName.DataPropertyName = "RoleName";
+        colRoleName.HeaderText = "角色";
+        colRoleName.MinimumWidth = 9;
+        colRoleName.Name = "colRoleName";
+        colRoleName.ReadOnly = true;
+        colRoleName.Width = 360;
+        // 
         // colPhone
-        //
-        this.colPhone.HeaderText = "电话"; this.colPhone.DataPropertyName = "Phone"; this.colPhone.Width = 120;
-        //
+        // 
+        colPhone.DataPropertyName = "Phone";
+        colPhone.HeaderText = "电话";
+        colPhone.MinimumWidth = 9;
+        colPhone.Name = "colPhone";
+        colPhone.ReadOnly = true;
+        colPhone.Width = 300;
+        // 
         // colStatus
-        //
-        this.colStatus.HeaderText = "状态"; this.colStatus.DataPropertyName = "Status"; this.colStatus.Width = 70;
-        //
+        // 
+        colStatus.DataPropertyName = "Status";
+        colStatus.HeaderText = "状态";
+        colStatus.MinimumWidth = 9;
+        colStatus.Name = "colStatus";
+        colStatus.ReadOnly = true;
+        // 
         // colLastLogin
-        //
-        this.colLastLogin.HeaderText = "最后登录"; this.colLastLogin.DataPropertyName = "LastLoginTime"; this.colLastLogin.Width = 160;
-        //
+        // 
+        colLastLogin.DataPropertyName = "LastLoginTime";
+        colLastLogin.HeaderText = "最后登录";
+        colLastLogin.MinimumWidth = 9;
+        colLastLogin.Name = "colLastLogin";
+        colLastLogin.ReadOnly = true;
+        colLastLogin.Width = 250;
+        // 
         // panelRight
-        //
-        this.panelRight.Dock = System.Windows.Forms.DockStyle.Right;
-        this.panelRight.Width = 340;
-        this.panelRight.BackColor = Color.FromArgb(35, 40, 60);
-        this.panelRight.Controls.Add(this.grpEdit);
-        //
+        // 
+        panelRight.BackColor = Color.FromArgb(35, 40, 60);
+        panelRight.Controls.Add(grpEdit);
+        panelRight.Dock = DockStyle.Right;
+        panelRight.Location = new Point(1746, 0);
+        panelRight.Margin = new Padding(6, 5, 6, 5);
+        panelRight.Name = "panelRight";
+        panelRight.Size = new Size(631, 1186);
+        panelRight.TabIndex = 1;
+        // 
         // grpEdit
-        //
-        this.grpEdit.Controls.Add(this.lblId);
-        this.grpEdit.Controls.Add(this.lblIdValue);
-        this.grpEdit.Controls.Add(this.lblUserName);
-        this.grpEdit.Controls.Add(this.txtUserName);
-        this.grpEdit.Controls.Add(this.lblRealName);
-        this.grpEdit.Controls.Add(this.txtRealName);
-        this.grpEdit.Controls.Add(this.lblRole);
-        this.grpEdit.Controls.Add(this.cmbRole);
-        this.grpEdit.Controls.Add(this.lblPhone);
-        this.grpEdit.Controls.Add(this.txtPhone);
-        this.grpEdit.Controls.Add(this.lblEmail);
-        this.grpEdit.Controls.Add(this.txtEmail);
-        this.grpEdit.Controls.Add(this.lblRemark);
-        this.grpEdit.Controls.Add(this.txtRemark);
-        this.grpEdit.Controls.Add(this.chkStatus);
-        this.grpEdit.Controls.Add(this.btnAdd);
-        this.grpEdit.Controls.Add(this.btnUpdate);
-        this.grpEdit.Controls.Add(this.btnReset);
-        this.grpEdit.Controls.Add(this.btnDelete);
-        this.grpEdit.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.grpEdit.Text = "用户编辑";
-        this.grpEdit.Padding = new System.Windows.Forms.Padding(15);
-        this.grpEdit.ForeColor = Color.LightSkyBlue;
-        this.grpEdit.Font = new Font("微软雅黑", 11F, FontStyle.Bold);
-        this.grpEdit.BackColor = Color.FromArgb(35, 40, 60);
-        //
+        // 
+        grpEdit.BackColor = Color.FromArgb(35, 40, 60);
+        grpEdit.Controls.Add(lblId);
+        grpEdit.Controls.Add(lblIdValue);
+        grpEdit.Controls.Add(lblUserName);
+        grpEdit.Controls.Add(txtUserName);
+        grpEdit.Controls.Add(lblRealName);
+        grpEdit.Controls.Add(txtRealName);
+        grpEdit.Controls.Add(lblRole);
+        grpEdit.Controls.Add(cmbRole);
+        grpEdit.Controls.Add(lblPhone);
+        grpEdit.Controls.Add(txtPhone);
+        grpEdit.Controls.Add(lblEmail);
+        grpEdit.Controls.Add(txtEmail);
+        grpEdit.Controls.Add(lblRemark);
+        grpEdit.Controls.Add(txtRemark);
+        grpEdit.Controls.Add(chkStatus);
+        grpEdit.Controls.Add(btnAdd);
+        grpEdit.Controls.Add(btnUpdate);
+        grpEdit.Controls.Add(btnReset);
+        grpEdit.Controls.Add(btnDelete);
+        grpEdit.Dock = DockStyle.Fill;
+        grpEdit.Font = new Font("微软雅黑", 11F, FontStyle.Bold);
+        grpEdit.ForeColor = Color.LightSkyBlue;
+        grpEdit.Location = new Point(0, 0);
+        grpEdit.Margin = new Padding(6, 5, 6, 5);
+        grpEdit.Name = "grpEdit";
+        grpEdit.Padding = new Padding(28, 25, 28, 25);
+        grpEdit.Size = new Size(631, 1186);
+        grpEdit.TabIndex = 0;
+        grpEdit.TabStop = false;
+        grpEdit.Text = "用户编辑";
+        // 
         // lblId
-        //
-        this.lblId.Text = "ID:";
-        this.lblId.Left = 20;
-        this.lblId.Top = 32;
-        this.lblId.AutoSize = true;
-        this.lblId.ForeColor = Color.LightGray;
-        this.lblId.Font = new Font("微软雅黑", 10.5F);
-        //
+        // 
+        lblId.AutoSize = true;
+        lblId.Font = new Font("微软雅黑", 10.5F);
+        lblId.ForeColor = Color.LightGray;
+        lblId.Location = new Point(37, 53);
+        lblId.Margin = new Padding(6, 0, 6, 0);
+        lblId.Name = "lblId";
+        lblId.Size = new Size(46, 32);
+        lblId.TabIndex = 0;
+        lblId.Text = "ID:";
+        // 
         // lblIdValue
-        //
-        this.lblIdValue.Text = "";
-        this.lblIdValue.Left = 70;
-        this.lblIdValue.Top = 32;
-        this.lblIdValue.AutoSize = true;
-        this.lblIdValue.ForeColor = Color.LightGray;
-        this.lblIdValue.Font = new Font("微软雅黑", 10.5F);
-        //
+        // 
+        lblIdValue.AutoSize = true;
+        lblIdValue.Font = new Font("微软雅黑", 10.5F);
+        lblIdValue.ForeColor = Color.LightGray;
+        lblIdValue.Location = new Point(130, 53);
+        lblIdValue.Margin = new Padding(6, 0, 6, 0);
+        lblIdValue.Name = "lblIdValue";
+        lblIdValue.Size = new Size(0, 32);
+        lblIdValue.TabIndex = 1;
+        // 
         // lblUserName
-        //
-        this.lblUserName.Text = "用户名:";
-        this.lblUserName.Left = 20;
-        this.lblUserName.Top = 70;
-        this.lblUserName.AutoSize = true;
-        this.lblUserName.ForeColor = Color.LightGray;
-        this.lblUserName.Font = new Font("微软雅黑", 10.5F);
-        //
+        // 
+        lblUserName.AutoSize = true;
+        lblUserName.Font = new Font("微软雅黑", 10.5F);
+        lblUserName.ForeColor = Color.LightGray;
+        lblUserName.Location = new Point(37, 115);
+        lblUserName.Margin = new Padding(6, 0, 6, 0);
+        lblUserName.Name = "lblUserName";
+        lblUserName.Size = new Size(95, 32);
+        lblUserName.TabIndex = 2;
+        lblUserName.Text = "用户名:";
+        // 
         // txtUserName
-        //
-        this.txtUserName.Left = 95;
-        this.txtUserName.Top = 67;
-        this.txtUserName.Width = 235;
-        this.txtUserName.Height = 34;
-        this.txtUserName.Font = new Font("微软雅黑", 10.5F);
-        this.txtUserName.ForeColor = Color.White;
-        this.txtUserName.BackColor = Color.FromArgb(45, 50, 70);
-        this.txtUserName.BorderStyle = BorderStyle.FixedSingle;
-        //
+        // 
+        txtUserName.BackColor = Color.FromArgb(45, 50, 70);
+        txtUserName.BorderStyle = BorderStyle.FixedSingle;
+        txtUserName.Font = new Font("微软雅黑", 10.5F);
+        txtUserName.ForeColor = Color.White;
+        txtUserName.Location = new Point(176, 110);
+        txtUserName.Margin = new Padding(6, 5, 6, 5);
+        txtUserName.Name = "txtUserName";
+        txtUserName.Size = new Size(435, 40);
+        txtUserName.TabIndex = 3;
+        // 
         // lblRealName
-        //
-        this.lblRealName.Text = "姓名:";
-        this.lblRealName.Left = 20;
-        this.lblRealName.Top = 112;
-        this.lblRealName.AutoSize = true;
-        this.lblRealName.ForeColor = Color.LightGray;
-        this.lblRealName.Font = new Font("微软雅黑", 10.5F);
-        //
+        // 
+        lblRealName.AutoSize = true;
+        lblRealName.Font = new Font("微软雅黑", 10.5F);
+        lblRealName.ForeColor = Color.LightGray;
+        lblRealName.Location = new Point(37, 184);
+        lblRealName.Margin = new Padding(6, 0, 6, 0);
+        lblRealName.Name = "lblRealName";
+        lblRealName.Size = new Size(70, 32);
+        lblRealName.TabIndex = 4;
+        lblRealName.Text = "姓名:";
+        // 
         // txtRealName
-        //
-        this.txtRealName.Left = 95;
-        this.txtRealName.Top = 109;
-        this.txtRealName.Width = 235;
-        this.txtRealName.Height = 34;
-        this.txtRealName.Font = new Font("微软雅黑", 10.5F);
-        this.txtRealName.ForeColor = Color.White;
-        this.txtRealName.BackColor = Color.FromArgb(45, 50, 70);
-        this.txtRealName.BorderStyle = BorderStyle.FixedSingle;
-        //
+        // 
+        txtRealName.BackColor = Color.FromArgb(45, 50, 70);
+        txtRealName.BorderStyle = BorderStyle.FixedSingle;
+        txtRealName.Font = new Font("微软雅黑", 10.5F);
+        txtRealName.ForeColor = Color.White;
+        txtRealName.Location = new Point(176, 180);
+        txtRealName.Margin = new Padding(6, 5, 6, 5);
+        txtRealName.Name = "txtRealName";
+        txtRealName.Size = new Size(435, 40);
+        txtRealName.TabIndex = 5;
+        // 
         // lblRole
-        //
-        this.lblRole.Text = "角色:";
-        this.lblRole.Left = 20;
-        this.lblRole.Top = 154;
-        this.lblRole.AutoSize = true;
-        this.lblRole.ForeColor = Color.LightGray;
-        this.lblRole.Font = new Font("微软雅黑", 10.5F);
-        //
+        // 
+        lblRole.AutoSize = true;
+        lblRole.Font = new Font("微软雅黑", 10.5F);
+        lblRole.ForeColor = Color.LightGray;
+        lblRole.Location = new Point(37, 254);
+        lblRole.Margin = new Padding(6, 0, 6, 0);
+        lblRole.Name = "lblRole";
+        lblRole.Size = new Size(70, 32);
+        lblRole.TabIndex = 6;
+        lblRole.Text = "角色:";
+        // 
         // cmbRole
-        //
-        this.cmbRole.Left = 95;
-        this.cmbRole.Top = 151;
-        this.cmbRole.Width = 235;
-        this.cmbRole.Height = 34;
-        this.cmbRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-        this.cmbRole.Font = new Font("微软雅黑", 10.5F);
-        this.cmbRole.ForeColor = Color.White;
-        this.cmbRole.BackColor = Color.FromArgb(45, 50, 70);
-        //
+        // 
+        cmbRole.BackColor = Color.FromArgb(45, 50, 70);
+        cmbRole.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbRole.Font = new Font("微软雅黑", 10.5F);
+        cmbRole.ForeColor = Color.White;
+        cmbRole.Location = new Point(176, 249);
+        cmbRole.Margin = new Padding(6, 5, 6, 5);
+        cmbRole.Name = "cmbRole";
+        cmbRole.Size = new Size(433, 39);
+        cmbRole.TabIndex = 7;
+        // 
         // lblPhone
-        //
-        this.lblPhone.Text = "电话:";
-        this.lblPhone.Left = 20;
-        this.lblPhone.Top = 196;
-        this.lblPhone.AutoSize = true;
-        this.lblPhone.ForeColor = Color.LightGray;
-        this.lblPhone.Font = new Font("微软雅黑", 10.5F);
-        //
+        // 
+        lblPhone.AutoSize = true;
+        lblPhone.Font = new Font("微软雅黑", 10.5F);
+        lblPhone.ForeColor = Color.LightGray;
+        lblPhone.Location = new Point(37, 323);
+        lblPhone.Margin = new Padding(6, 0, 6, 0);
+        lblPhone.Name = "lblPhone";
+        lblPhone.Size = new Size(70, 32);
+        lblPhone.TabIndex = 8;
+        lblPhone.Text = "电话:";
+        // 
         // txtPhone
-        //
-        this.txtPhone.Left = 95;
-        this.txtPhone.Top = 193;
-        this.txtPhone.Width = 235;
-        this.txtPhone.Height = 34;
-        this.txtPhone.Font = new Font("微软雅黑", 10.5F);
-        this.txtPhone.ForeColor = Color.White;
-        this.txtPhone.BackColor = Color.FromArgb(45, 50, 70);
-        this.txtPhone.BorderStyle = BorderStyle.FixedSingle;
-        //
+        // 
+        txtPhone.BackColor = Color.FromArgb(45, 50, 70);
+        txtPhone.BorderStyle = BorderStyle.FixedSingle;
+        txtPhone.Font = new Font("微软雅黑", 10.5F);
+        txtPhone.ForeColor = Color.White;
+        txtPhone.Location = new Point(176, 318);
+        txtPhone.Margin = new Padding(6, 5, 6, 5);
+        txtPhone.Name = "txtPhone";
+        txtPhone.Size = new Size(435, 40);
+        txtPhone.TabIndex = 9;
+        // 
         // lblEmail
-        //
-        this.lblEmail.Text = "邮箱:";
-        this.lblEmail.Left = 20;
-        this.lblEmail.Top = 238;
-        this.lblEmail.AutoSize = true;
-        this.lblEmail.ForeColor = Color.LightGray;
-        this.lblEmail.Font = new Font("微软雅黑", 10.5F);
-        //
+        // 
+        lblEmail.AutoSize = true;
+        lblEmail.Font = new Font("微软雅黑", 10.5F);
+        lblEmail.ForeColor = Color.LightGray;
+        lblEmail.Location = new Point(37, 392);
+        lblEmail.Margin = new Padding(6, 0, 6, 0);
+        lblEmail.Name = "lblEmail";
+        lblEmail.Size = new Size(70, 32);
+        lblEmail.TabIndex = 10;
+        lblEmail.Text = "邮箱:";
+        // 
         // txtEmail
-        //
-        this.txtEmail.Left = 95;
-        this.txtEmail.Top = 235;
-        this.txtEmail.Width = 235;
-        this.txtEmail.Height = 34;
-        this.txtEmail.Font = new Font("微软雅黑", 10.5F);
-        this.txtEmail.ForeColor = Color.White;
-        this.txtEmail.BackColor = Color.FromArgb(45, 50, 70);
-        this.txtEmail.BorderStyle = BorderStyle.FixedSingle;
-        //
+        // 
+        txtEmail.BackColor = Color.FromArgb(45, 50, 70);
+        txtEmail.BorderStyle = BorderStyle.FixedSingle;
+        txtEmail.Font = new Font("微软雅黑", 10.5F);
+        txtEmail.ForeColor = Color.White;
+        txtEmail.Location = new Point(176, 387);
+        txtEmail.Margin = new Padding(6, 5, 6, 5);
+        txtEmail.Name = "txtEmail";
+        txtEmail.Size = new Size(435, 40);
+        txtEmail.TabIndex = 11;
+        // 
         // lblRemark
-        //
-        this.lblRemark.Text = "备注:";
-        this.lblRemark.Left = 20;
-        this.lblRemark.Top = 280;
-        this.lblRemark.AutoSize = true;
-        this.lblRemark.ForeColor = Color.LightGray;
-        this.lblRemark.Font = new Font("微软雅黑", 10.5F);
-        //
+        // 
+        lblRemark.AutoSize = true;
+        lblRemark.Font = new Font("微软雅黑", 10.5F);
+        lblRemark.ForeColor = Color.LightGray;
+        lblRemark.Location = new Point(37, 461);
+        lblRemark.Margin = new Padding(6, 0, 6, 0);
+        lblRemark.Name = "lblRemark";
+        lblRemark.Size = new Size(70, 32);
+        lblRemark.TabIndex = 12;
+        lblRemark.Text = "备注:";
+        // 
         // txtRemark
-        //
-        this.txtRemark.Left = 95;
-        this.txtRemark.Top = 277;
-        this.txtRemark.Width = 235;
-        this.txtRemark.Height = 34;
-        this.txtRemark.Font = new Font("微软雅黑", 10.5F);
-        this.txtRemark.ForeColor = Color.White;
-        this.txtRemark.BackColor = Color.FromArgb(45, 50, 70);
-        this.txtRemark.BorderStyle = BorderStyle.FixedSingle;
-        //
+        // 
+        txtRemark.BackColor = Color.FromArgb(45, 50, 70);
+        txtRemark.BorderStyle = BorderStyle.FixedSingle;
+        txtRemark.Font = new Font("微软雅黑", 10.5F);
+        txtRemark.ForeColor = Color.White;
+        txtRemark.Location = new Point(176, 456);
+        txtRemark.Margin = new Padding(6, 5, 6, 5);
+        txtRemark.Name = "txtRemark";
+        txtRemark.Size = new Size(435, 40);
+        txtRemark.TabIndex = 13;
+        // 
         // chkStatus
-        //
-        this.chkStatus.Text = "启用";
-        this.chkStatus.Left = 95;
-        this.chkStatus.Top = 318;
-        this.chkStatus.AutoSize = true;
-        this.chkStatus.ForeColor = Color.LightGray;
-        this.chkStatus.Font = new Font("微软雅黑", 10.5F);
-        this.chkStatus.BackColor = Color.Transparent;
-        //
+        // 
+        chkStatus.AutoSize = true;
+        chkStatus.BackColor = Color.Transparent;
+        chkStatus.Font = new Font("微软雅黑", 10.5F);
+        chkStatus.ForeColor = Color.LightGray;
+        chkStatus.Location = new Point(176, 524);
+        chkStatus.Margin = new Padding(6, 5, 6, 5);
+        chkStatus.Name = "chkStatus";
+        chkStatus.Size = new Size(90, 36);
+        chkStatus.TabIndex = 14;
+        chkStatus.Text = "启用";
+        chkStatus.UseVisualStyleBackColor = false;
+        // 
         // btnAdd
-        //
-        this.btnAdd.Text = "新增";
-        this.btnAdd.Left = 20;
-        this.btnAdd.Top = 355;
-        this.btnAdd.Width = 140;
-        this.btnAdd.Height = 36;
-        this.btnAdd.Font = new Font("微软雅黑", 10.5F);
-        this.btnAdd.ForeColor = Color.White;
-        this.btnAdd.BackColor = Color.FromArgb(50, 150, 100);
-        this.btnAdd.FlatStyle = FlatStyle.Flat;
-        this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
-        //
+        // 
+        btnAdd.BackColor = Color.FromArgb(50, 150, 100);
+        btnAdd.FlatStyle = FlatStyle.Flat;
+        btnAdd.Font = new Font("微软雅黑", 10.5F);
+        btnAdd.ForeColor = Color.White;
+        btnAdd.Location = new Point(37, 585);
+        btnAdd.Margin = new Padding(6, 5, 6, 5);
+        btnAdd.Name = "btnAdd";
+        btnAdd.Size = new Size(260, 59);
+        btnAdd.TabIndex = 15;
+        btnAdd.Text = "新增";
+        btnAdd.UseVisualStyleBackColor = false;
+        btnAdd.Click += btnAdd_Click;
+        // 
         // btnUpdate
-        //
-        this.btnUpdate.Text = "修改";
-        this.btnUpdate.Left = 175;
-        this.btnUpdate.Top = 355;
-        this.btnUpdate.Width = 140;
-        this.btnUpdate.Height = 36;
-        this.btnUpdate.Font = new Font("微软雅黑", 10.5F);
-        this.btnUpdate.ForeColor = Color.White;
-        this.btnUpdate.BackColor = Color.FromArgb(60, 100, 180);
-        this.btnUpdate.FlatStyle = FlatStyle.Flat;
-        this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
-        //
+        // 
+        btnUpdate.BackColor = Color.FromArgb(60, 100, 180);
+        btnUpdate.FlatStyle = FlatStyle.Flat;
+        btnUpdate.Font = new Font("微软雅黑", 10.5F);
+        btnUpdate.ForeColor = Color.White;
+        btnUpdate.Location = new Point(325, 585);
+        btnUpdate.Margin = new Padding(6, 5, 6, 5);
+        btnUpdate.Name = "btnUpdate";
+        btnUpdate.Size = new Size(260, 59);
+        btnUpdate.TabIndex = 16;
+        btnUpdate.Text = "修改";
+        btnUpdate.UseVisualStyleBackColor = false;
+        btnUpdate.Click += btnUpdate_Click;
+        // 
         // btnReset
-        //
-        this.btnReset.Text = "重置密码";
-        this.btnReset.Left = 20;
-        this.btnReset.Top = 400;
-        this.btnReset.Width = 140;
-        this.btnReset.Height = 36;
-        this.btnReset.Font = new Font("微软雅黑", 10.5F);
-        this.btnReset.ForeColor = Color.White;
-        this.btnReset.BackColor = Color.FromArgb(180, 150, 50);
-        this.btnReset.FlatStyle = FlatStyle.Flat;
-        this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
-        //
+        // 
+        btnReset.BackColor = Color.FromArgb(180, 150, 50);
+        btnReset.FlatStyle = FlatStyle.Flat;
+        btnReset.Font = new Font("微软雅黑", 10.5F);
+        btnReset.ForeColor = Color.White;
+        btnReset.Location = new Point(37, 659);
+        btnReset.Margin = new Padding(6, 5, 6, 5);
+        btnReset.Name = "btnReset";
+        btnReset.Size = new Size(260, 59);
+        btnReset.TabIndex = 17;
+        btnReset.Text = "重置密码";
+        btnReset.UseVisualStyleBackColor = false;
+        btnReset.Click += btnReset_Click;
+        // 
         // btnDelete
-        //
-        this.btnDelete.Text = "删除";
-        this.btnDelete.Left = 175;
-        this.btnDelete.Top = 400;
-        this.btnDelete.Width = 140;
-        this.btnDelete.Height = 36;
-        this.btnDelete.Font = new Font("微软雅黑", 10.5F);
-        this.btnDelete.ForeColor = Color.White;
-        this.btnDelete.BackColor = Color.FromArgb(200, 80, 80);
-        this.btnDelete.FlatStyle = FlatStyle.Flat;
-        this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-        //
+        // 
+        btnDelete.BackColor = Color.FromArgb(200, 80, 80);
+        btnDelete.FlatStyle = FlatStyle.Flat;
+        btnDelete.Font = new Font("微软雅黑", 10.5F);
+        btnDelete.ForeColor = Color.White;
+        btnDelete.Location = new Point(325, 659);
+        btnDelete.Margin = new Padding(6, 5, 6, 5);
+        btnDelete.Name = "btnDelete";
+        btnDelete.Size = new Size(260, 59);
+        btnDelete.TabIndex = 18;
+        btnDelete.Text = "删除";
+        btnDelete.UseVisualStyleBackColor = false;
+        btnDelete.Click += btnDelete_Click;
+        // 
         // UserManageForm
-        //
-        this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        this.ClientSize = new System.Drawing.Size(1280, 720);
-        this.Controls.Add(this.dgv);
-        this.Controls.Add(this.panelRight);
-        this.Name = "UserManageForm";
-        this.Text = "用户管理";
-        this.BackColor = Color.FromArgb(30, 35, 50);
-        this.Load += new System.EventHandler(this.UserManageForm_Load);
-        ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
-        this.panelRight.ResumeLayout(false);
-        this.grpEdit.ResumeLayout(false);
-        this.grpEdit.PerformLayout();
-        this.ResumeLayout(false);
+        // 
+        AutoScaleDimensions = new SizeF(13F, 28F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(30, 35, 50);
+        ClientSize = new Size(2377, 1186);
+        Controls.Add(dgv);
+        Controls.Add(panelRight);
+        Margin = new Padding(6, 5, 6, 5);
+        Name = "UserManageForm";
+        Text = "液滴实验用户管理";
+        Load += UserManageForm_Load;
+        ((System.ComponentModel.ISupportInitialize)dgv).EndInit();
+        panelRight.ResumeLayout(false);
+        grpEdit.ResumeLayout(false);
+        grpEdit.PerformLayout();
+        ResumeLayout(false);
     }
 
     #endregion

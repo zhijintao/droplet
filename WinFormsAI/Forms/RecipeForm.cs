@@ -8,7 +8,7 @@ using WinFormsAI.Entities;
 namespace WinFormsAI.Forms;
 
 /// <summary>
-/// 配方管理窗体：配方增删改查、Excel 导入导出（NPOI）、下发到 PLC 指定 DB 块
+/// 加热液滴碰撞实验配方管理窗体：实验配方增删改查、Excel 导入导出（NPOI）、下发到 PLC 指定 DB 块
 /// </summary>
 public partial class RecipeForm : Form
 {
@@ -19,7 +19,7 @@ public partial class RecipeForm : Form
     public RecipeForm()
     {
         InitializeComponent();
-        Text = "配方管理";
+        Text = "加热液滴碰撞实验配方管理";
         WindowState = FormWindowState.Maximized;
     }
 
@@ -246,8 +246,8 @@ public partial class RecipeForm : Form
 
     private void btnExport_Click(object sender, EventArgs e)
     {
-        if (_currentRecipeId <= 0) { MessageBox.Show("请先选择配方"); return; }
-        using var sfd = new SaveFileDialog { Filter = "Excel|*.xlsx", FileName = $"配方_{txtRecipeCode.Text}.xlsx" };
+        if (_currentRecipeId <= 0) { MessageBox.Show("请先选择实验配方"); return; }
+        using var sfd = new SaveFileDialog { Filter = "Excel|*.xlsx", FileName = $"液滴实验配方_{txtRecipeCode.Text}.xlsx" };
         if (sfd.ShowDialog() != DialogResult.OK) return;
         try
         {

@@ -1,6 +1,8 @@
 using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.WinForms;
 using SkiaSharp;
+using System.Collections.ObjectModel;
 using WinFormsAI.Common;
 using WinFormsAI.DbContext;
 
@@ -12,16 +14,18 @@ public partial class RealtimeTrendForm : Form
 
     private const int POINTS = 120;
 
-    private readonly double[] _temp = new double[POINTS];
-    private readonly double[] _press = new double[POINTS];
-    private readonly double[] _speed = new double[POINTS];
+    private readonly ObservableCollection<double> _temp = new();
+    private readonly ObservableCollection<double> _press = new();
+    private readonly ObservableCollection<double> _flow = new();
+    private readonly ObservableCollection<double> _level = new();
 
     private class TagDef { public string Code; public string Name; public string Unit; public string Address; public string Type; }
     private readonly List<TagDef> _tags = new()
     {
-        new TagDef { Code="temperature", Name="温度", Unit="℃",  Address="DB1.DBD0",  Type="Float" },
+        new TagDef { Code="temperature", Name="温度", Unit="℃",   Address="DB1.DBD0",  Type="Float" },
         new TagDef { Code="pressure",    Name="压力", Unit="MPa", Address="DB1.DBD4",  Type="Float" },
-        new TagDef { Code="speed",       Name="转速", Unit="rpm", Address="DB1.DBW8",  Type="Int16" }
+        new TagDef { Code="flow",        Name="流量", Unit="L/min", Address="DB1.DBD8", Type="Float" },
+        new TagDef { Code="level",       Name="液位", Unit="%",   Address="DB1.DBD12", Type="Float" }
     };
 
     private int _tick = 0;
@@ -29,7 +33,8 @@ public partial class RealtimeTrendForm : Form
 
     private LineSeries<double> _tempSeries;
     private LineSeries<double> _pressSeries;
-    private LineSeries<double> _speedSeries;
+    private LineSeries<double> _flowSeries;
+    private LineSeries<double> _levelSeries;
 
     public RealtimeTrendForm()
     {
@@ -53,45 +58,54 @@ public partial class RealtimeTrendForm : Form
         _tempSeries = new LineSeries<double>
         {
             Name = "温度",
-            Values = new List<double>(_temp),
-            Stroke = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SkiaSharp.SKColors.Red, 2),
-            Fill = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SkiaSharp.SKColors.Red.WithAlpha(20)),
+            Values = _temp,
+            Stroke = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.Red, 2),
+            Fill = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.Red.WithAlpha(20)),
             GeometrySize = 0
         };
 
         _pressSeries = new LineSeries<double>
         {
             Name = "压力",
-            Values = new List<double>(_press),
-            Stroke = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SkiaSharp.SKColors.DodgerBlue, 2),
-            Fill = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SkiaSharp.SKColors.DodgerBlue.WithAlpha(20)),
+            Values = _press,
+            Stroke = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.DodgerBlue, 2),
+            Fill = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.DodgerBlue.WithAlpha(20)),
             GeometrySize = 0
         };
 
-        _speedSeries = new LineSeries<double>
+        _flowSeries = new LineSeries<double>
         {
-            Name = "转速",
-            Values = new List<double>(_speed),
-            Stroke = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SkiaSharp.SKColors.LimeGreen, 2),
-            Fill = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SkiaSharp.SKColors.LimeGreen.WithAlpha(20)),
+            Name = "流量",
+            Values = _flow,
+            Stroke = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LimeGreen, 2),
+            Fill = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LimeGreen.WithAlpha(20)),
+            GeometrySize = 0
+        };
+
+        _levelSeries = new LineSeries<double>
+        {
+            Name = "液位",
+            Values = _level,
+            Stroke = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.Magenta, 2),
+            Fill = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.Magenta.WithAlpha(20)),
             GeometrySize = 0
         };
 
         chartTemp.Series = new ISeries[] { _tempSeries };
-        chartTemp.XAxes = new[] { new Axis 
-        { 
+        chartTemp.XAxes = new[] { new Axis
+        {
             Name = "采样点",
-            Labels = GetXLabels(POINTS),
+            Labels = new List<string>(),
             TextSize = 14,
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
             TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
             SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
         } };
-        chartTemp.YAxes = new[] { new Axis 
-        { 
-            Name = "温度(℃)", 
-            TextSize = 14, 
-            MinLimit = 0, 
+        chartTemp.YAxes = new[] { new Axis
+        {
+            Name = "温度(℃)",
+            TextSize = 14,
+            MinLimit = 0,
             MaxLimit = 100,
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
             TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
@@ -99,22 +113,23 @@ public partial class RealtimeTrendForm : Form
         } };
         chartTemp.LegendPosition = LiveChartsCore.Measure.LegendPosition.Top;
         chartTemp.LegendTextSize = 24;
+        chartTemp.BackColor = Color.FromArgb(30, 40, 60);
 
         chartPress.Series = new ISeries[] { _pressSeries };
-        chartPress.XAxes = new[] { new Axis 
-        { 
+        chartPress.XAxes = new[] { new Axis
+        {
             Name = "采样点",
-            Labels = GetXLabels(POINTS),
+            Labels = new List<string>(),
             TextSize = 14,
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
             TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
             SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
         } };
-        chartPress.YAxes = new[] { new Axis 
-        { 
-            Name = "压力(MPa)", 
-            TextSize = 14, 
-            MinLimit = 0, 
+        chartPress.YAxes = new[] { new Axis
+        {
+            Name = "压力(MPa)",
+            TextSize = 14,
+            MinLimit = 0,
             MaxLimit = 5,
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
             TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
@@ -122,35 +137,61 @@ public partial class RealtimeTrendForm : Form
         } };
         chartPress.LegendPosition = LiveChartsCore.Measure.LegendPosition.Top;
         chartPress.LegendTextSize = 24;
+        chartPress.BackColor = Color.FromArgb(30, 40, 60);
 
-        chartSpeed.Series = new ISeries[] { _speedSeries };
-        chartSpeed.XAxes = new[] { new Axis 
-        { 
+        chartFlow.Series = new ISeries[] { _flowSeries };
+        chartFlow.XAxes = new[] { new Axis
+        {
             Name = "采样点",
-            Labels = GetXLabels(POINTS),
+            Labels = new List<string>(),
             TextSize = 14,
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
             TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
             SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
         } };
-        chartSpeed.YAxes = new[] { new Axis 
-        { 
-            Name = "转速(rpm)", 
-            TextSize = 14, 
-            MinLimit = 800, 
-            MaxLimit = 1600,
+        chartFlow.YAxes = new[] { new Axis
+        {
+            Name = "流量(L/min)",
+            TextSize = 14,
+            MinLimit = 0,
+            MaxLimit = 10,
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
             TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
             SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
         } };
-        chartSpeed.LegendPosition = LiveChartsCore.Measure.LegendPosition.Top;
-        chartSpeed.LegendTextSize = 24;
+        chartFlow.LegendPosition = LiveChartsCore.Measure.LegendPosition.Top;
+        chartFlow.LegendTextSize = 24;
+        chartFlow.BackColor = Color.FromArgb(30, 40, 60);
+
+        chartLevel.Series = new ISeries[] { _levelSeries };
+        chartLevel.XAxes = new[] { new Axis
+        {
+            Name = "采样点",
+            Labels = new List<string>(),
+            TextSize = 14,
+            LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
+            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
+            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
+        } };
+        chartLevel.YAxes = new[] { new Axis
+        {
+            Name = "液位(%)",
+            TextSize = 14,
+            MinLimit = 0,
+            MaxLimit = 100,
+            LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
+            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
+            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
+        } };
+        chartLevel.LegendPosition = LiveChartsCore.Measure.LegendPosition.Top;
+        chartLevel.LegendTextSize = 24;
+        chartLevel.BackColor = Color.FromArgb(30, 40, 60);
     }
 
     private void RefreshData()
     {
         _tick++;
-        double t = 0, p = 0, s = 0;
+        double t = 0, p = 0, f = 0, l = 0;
 
         try
         {
@@ -158,13 +199,15 @@ public partial class RealtimeTrendForm : Form
             {
                 t = Simulate(_tags[0].Code);
                 p = Simulate(_tags[1].Code);
-                s = Simulate(_tags[2].Code);
+                f = Simulate(_tags[2].Code);
+                l = Simulate(_tags[3].Code);
             }
             else if (Global.PlcService != null && Global.PlcService.IsConnected)
             {
                 t = Global.PlcService.ReadFloat(_tags[0].Address).Content;
                 p = Global.PlcService.ReadFloat(_tags[1].Address).Content;
-                s = Global.PlcService.ReadInt16(_tags[2].Address).Content;
+                f = Global.PlcService.ReadFloat(_tags[2].Address).Content;
+                l = Global.PlcService.ReadFloat(_tags[3].Address).Content;
             }
         }
         catch (Exception ex)
@@ -174,32 +217,51 @@ public partial class RealtimeTrendForm : Form
             {
                 t = Simulate(_tags[0].Code);
                 p = Simulate(_tags[1].Code);
-                s = Simulate(_tags[2].Code);
+                f = Simulate(_tags[2].Code);
+                l = Simulate(_tags[3].Code);
             }
         }
 
-        ShiftAndAppend(_temp, t);
-        ShiftAndAppend(_press, p);
-        ShiftAndAppend(_speed, s);
+        UpdateCollection(_temp, t);
+        UpdateCollection(_press, p);
+        UpdateCollection(_flow, f);
+        UpdateCollection(_level, l);
 
         lblTemp.Text = t.ToString("F2");
         lblPress.Text = p.ToString("F3");
-        lblSpeed.Text = s.ToString("F0");
+        lblFlow.Text = f.ToString("F2");
+        lblLevel.Text = l.ToString("F2");
 
-        UpdateCharts();
-
-        SaveHistory(t, p, s);
+        UpdateXLabels();
+        SaveHistory(t, p, f, l);
     }
 
-    private void UpdateCharts()
+    private void UpdateCollection(ObservableCollection<double> col, double value)
     {
-        _tempSeries.Values = new List<double>(_temp);
-        _pressSeries.Values = new List<double>(_press);
-        _speedSeries.Values = new List<double>(_speed);
+        col.Add(value);
+        if (col.Count > POINTS) col.RemoveAt(0);
+    }
 
-        chartTemp.Invalidate();
-        chartPress.Invalidate();
-        chartSpeed.Invalidate();
+    private void UpdateXLabels()
+    {
+        UpdateChartXLabels(chartTemp);
+        UpdateChartXLabels(chartPress);
+        UpdateChartXLabels(chartFlow);
+        UpdateChartXLabels(chartLevel);
+    }
+
+    private void UpdateChartXLabels(CartesianChart chart)
+    {
+        var xAxis = chart.XAxes.FirstOrDefault() as Axis;
+        if (xAxis?.Labels is List<string> xLabels)
+        {
+            xLabels.Clear();
+            int count = _temp.Count;
+            for (int i = 0; i < count; i += 10)
+            {
+                xLabels.Add((i - count + POINTS).ToString());
+            }
+        }
     }
 
     private double Simulate(string code)
@@ -209,18 +271,13 @@ public partial class RealtimeTrendForm : Form
         {
             "temperature" => 50 + 20 * Math.Sin(phase) + _rnd.Next(-2, 3),
             "pressure"    => 1.5 + 0.5 * Math.Sin(phase * 0.7) + _rnd.NextDouble() * 0.1,
-            "speed"       => 1200 + 100 * Math.Sin(phase * 0.5) + _rnd.Next(-10, 11),
+            "flow"        => 2.5 + 1.0 * Math.Sin(phase * 0.8) + _rnd.NextDouble() * 0.2,
+            "level"       => 60 + 15 * Math.Sin(phase * 0.3) + _rnd.Next(-3, 4),
             _ => 0
         };
     }
 
-    private static void ShiftAndAppend(double[] arr, double v)
-    {
-        Array.Copy(arr, 1, arr, 0, arr.Length - 1);
-        arr[arr.Length - 1] = v;
-    }
-
-    private void SaveHistory(double t, double p, double s)
+    private void SaveHistory(double t, double p, double f, double l)
     {
         Task.Run(() =>
         {
@@ -228,9 +285,10 @@ public partial class RealtimeTrendForm : Form
             {
                 using var db = SqlSugarContext.Instance.NewClient();
                 var now = DateTime.Now;
-                db.Insertable(new Entities.HistoryData { TagCode = "temperature", TagName = "温度", Value = t.ToString("F2"), Unit = "℃",  RecordTime = now }).ExecuteCommand();
+                db.Insertable(new Entities.HistoryData { TagCode = "temperature", TagName = "温度", Value = t.ToString("F2"), Unit = "℃",   RecordTime = now }).ExecuteCommand();
                 db.Insertable(new Entities.HistoryData { TagCode = "pressure",    TagName = "压力", Value = p.ToString("F3"), Unit = "MPa", RecordTime = now }).ExecuteCommand();
-                db.Insertable(new Entities.HistoryData { TagCode = "speed",       TagName = "转速", Value = s.ToString("F0"), Unit = "rpm", RecordTime = now }).ExecuteCommand();
+                db.Insertable(new Entities.HistoryData { TagCode = "flow",        TagName = "流量", Value = f.ToString("F2"), Unit = "L/min", RecordTime = now }).ExecuteCommand();
+                db.Insertable(new Entities.HistoryData { TagCode = "level",       TagName = "液位", Value = l.ToString("F2"), Unit = "%",   RecordTime = now }).ExecuteCommand();
             }
             catch (Exception ex)
             {
@@ -266,35 +324,36 @@ public partial class RealtimeTrendForm : Form
     {
         chartTemp.Visible = true;
         chartPress.Visible = false;
-        chartSpeed.Visible = false;
+        chartFlow.Visible = false;
+        chartLevel.Visible = false;
     }
 
     private void btnPress_Click(object sender, EventArgs e)
     {
         chartTemp.Visible = false;
         chartPress.Visible = true;
-        chartSpeed.Visible = false;
+        chartFlow.Visible = false;
+        chartLevel.Visible = false;
     }
 
-    private void btnSpeed_Click(object sender, EventArgs e)
+    private void btnFlow_Click(object sender, EventArgs e)
     {
         chartTemp.Visible = false;
         chartPress.Visible = false;
-        chartSpeed.Visible = true;
+        chartFlow.Visible = true;
+        chartLevel.Visible = false;
+    }
+
+    private void btnLevel_Click(object sender, EventArgs e)
+    {
+        chartTemp.Visible = false;
+        chartPress.Visible = false;
+        chartFlow.Visible = false;
+        chartLevel.Visible = true;
     }
 
     private void RealtimeTrendForm_FormClosing(object sender, FormClosingEventArgs e)
     {
         tmrRefresh.Stop();
-    }
-
-    private List<string> GetXLabels(int count)
-    {
-        var labels = new List<string>();
-        for (int i = 0; i < count; i += 10)
-        {
-            labels.Add(i.ToString());
-        }
-        return labels;
     }
 }

@@ -36,30 +36,59 @@ partial class DashboardForm
         lblLedEstop = new Label();
         lblLedPlc = new Label();
         panelGauges = new Panel();
-        grpCount = new Panel();
-        lblCountTitle = new Label();
-        lblCount = new Label();
-        lblRateTitle = new Label();
-        lblRate = new Label();
-        progressBar1 = new ProgressBar();
-        lblTargetTitle = new Label();
-        lblTarget = new Label();
+        grpLevel = new Panel();
+        lblLevelTitle = new Label();
+        lblLevel = new Label();
+        lblLevelUnit = new Label();
+        lblLevelRateTitle = new Label();
+        lblLevelRate = new Label();
+        progressLevel = new ProgressBar();
+        lblLevelHighTitle = new Label();
+        lblLevelHighVal = new Label();
         grpTemp = new Panel();
         lblTempTitle = new Label();
         lblTemp = new Label();
         grpPress = new Panel();
         lblPressTitle = new Label();
         lblPress = new Label();
-        grpSpeed = new Panel();
-        lblSpeedTitle = new Label();
-        lblSpeed = new Label();
+        grpFlow = new Panel();
+        lblFlowTitle = new Label();
+        lblFlow = new Label();
+        panelControl = new Panel();
+        grpHeating = new Panel();
+        lblHeatingTitle = new Label();
+        btnHeating = new Button();
+        lblHeatingStatus = new Label();
+        lblPowerTitle = new Label();
+        numPowerSet = new NumericUpDown();
+        lblPowerUnit = new Label();
+        btnPowerApply = new Button();
+        lblPowerCurrent = new Label();
+        lblPowerCurrentVal = new Label();
+        grpSpray = new Panel();
+        lblSprayTitle = new Label();
+        btnSpray = new Button();
+        lblSprayStatus = new Label();
+        grpFlowControl = new Panel();
+        lblFlowControlTitle = new Label();
+        numFlowSet = new NumericUpDown();
+        lblFlowSetUnit = new Label();
+        btnFlowApply = new Button();
+        lblFlowCurrent = new Label();
+        lblFlowCurrentVal = new Label();
+        grpSync = new Panel();
+        lblSyncTitle = new Label();
+        btnSync = new Button();
+        lblSyncStatus = new Label();
         panelRight = new Panel();
         grpAlarm = new Panel();
+        panel2 = new Panel();
         dgvAlarm = new DataGridView();
         colAlarmTime = new DataGridViewTextBoxColumn();
         colAlarmDesc = new DataGridViewTextBoxColumn();
         colAlarmLevel = new DataGridViewTextBoxColumn();
         colAlarmState = new DataGridViewTextBoxColumn();
+        panel1 = new Panel();
         panelChart = new Panel();
         cartesianChart = new LiveChartsCore.SkiaSharpView.WinForms.CartesianChart();
         tmrRefresh = new System.Windows.Forms.Timer(components);
@@ -67,13 +96,21 @@ partial class DashboardForm
         panelHeader.SuspendLayout();
         panelLeds.SuspendLayout();
         panelGauges.SuspendLayout();
-        grpCount.SuspendLayout();
+        grpLevel.SuspendLayout();
         grpTemp.SuspendLayout();
         grpPress.SuspendLayout();
-        grpSpeed.SuspendLayout();
+        grpFlow.SuspendLayout();
+        grpHeating.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)numPowerSet).BeginInit();
+        grpSpray.SuspendLayout();
+        grpFlowControl.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)numFlowSet).BeginInit();
+        grpSync.SuspendLayout();
         panelRight.SuspendLayout();
         grpAlarm.SuspendLayout();
+        panel2.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvAlarm).BeginInit();
+        panel1.SuspendLayout();
         panelChart.SuspendLayout();
         SuspendLayout();
         // 
@@ -98,9 +135,9 @@ partial class DashboardForm
         lblHeader.Location = new Point(37, 25);
         lblHeader.Margin = new Padding(6, 0, 6, 0);
         lblHeader.Name = "lblHeader";
-        lblHeader.Size = new Size(550, 56);
+        lblHeader.Size = new Size(528, 56);
         lblHeader.TabIndex = 0;
-        lblHeader.Text = "WinFormsAI 工业大屏看板";
+        lblHeader.Text = "激光加热液滴撞击实验系统";
         // 
         // lblClock
         // 
@@ -191,7 +228,7 @@ partial class DashboardForm
         lblLedRun.Location = new Point(86, 25);
         lblLedRun.Margin = new Padding(6, 0, 6, 0);
         lblLedRun.Name = "lblLedRun";
-        lblLedRun.Size = new Size(78, 34);
+        lblLedRun.Size = new Size(119, 35);
         lblLedRun.TabIndex = 1;
         lblLedRun.Text = "运行状态";
         // 
@@ -203,7 +240,7 @@ partial class DashboardForm
         lblLedMotor.Location = new Point(346, 25);
         lblLedMotor.Margin = new Padding(6, 0, 6, 0);
         lblLedMotor.Name = "lblLedMotor";
-        lblLedMotor.Size = new Size(78, 34);
+        lblLedMotor.Size = new Size(119, 35);
         lblLedMotor.TabIndex = 3;
         lblLedMotor.Text = "电机状态";
         // 
@@ -215,7 +252,7 @@ partial class DashboardForm
         lblLedEstop.Location = new Point(569, 25);
         lblLedEstop.Margin = new Padding(6, 0, 6, 0);
         lblLedEstop.Name = "lblLedEstop";
-        lblLedEstop.Size = new Size(78, 34);
+        lblLedEstop.Size = new Size(119, 35);
         lblLedEstop.TabIndex = 5;
         lblLedEstop.Text = "急停状态";
         // 
@@ -227,17 +264,17 @@ partial class DashboardForm
         lblLedPlc.Location = new Point(792, 25);
         lblLedPlc.Margin = new Padding(6, 0, 6, 0);
         lblLedPlc.Name = "lblLedPlc";
-        lblLedPlc.Size = new Size(78, 34);
+        lblLedPlc.Size = new Size(113, 35);
         lblLedPlc.TabIndex = 7;
         lblLedPlc.Text = "PLC连接";
         // 
         // panelGauges
         // 
         panelGauges.BackColor = Color.FromArgb(12, 22, 40);
-        panelGauges.Controls.Add(grpCount);
+        panelGauges.Controls.Add(grpLevel);
         panelGauges.Controls.Add(grpTemp);
         panelGauges.Controls.Add(grpPress);
-        panelGauges.Controls.Add(grpSpeed);
+        panelGauges.Controls.Add(grpFlow);
         panelGauges.Dock = DockStyle.Top;
         panelGauges.Location = new Point(0, 181);
         panelGauges.Margin = new Padding(6, 5, 6, 5);
@@ -245,100 +282,113 @@ partial class DashboardForm
         panelGauges.Size = new Size(2448, 329);
         panelGauges.TabIndex = 2;
         // 
-        // grpCount
+        // grpLevel
         // 
-        grpCount.BackColor = Color.FromArgb(25, 40, 65);
-        grpCount.Controls.Add(lblCountTitle);
-        grpCount.Controls.Add(lblCount);
-        grpCount.Controls.Add(lblRateTitle);
-        grpCount.Controls.Add(lblRate);
-        grpCount.Controls.Add(progressBar1);
-        grpCount.Controls.Add(lblTargetTitle);
-        grpCount.Controls.Add(lblTarget);
-        grpCount.Location = new Point(1486, 25);
-        grpCount.Margin = new Padding(6, 5, 6, 5);
-        grpCount.Name = "grpCount";
-        grpCount.Size = new Size(706, 280);
-        grpCount.TabIndex = 3;
+        grpLevel.BackColor = Color.FromArgb(25, 40, 65);
+        grpLevel.Controls.Add(lblLevelTitle);
+        grpLevel.Controls.Add(lblLevel);
+        grpLevel.Controls.Add(lblLevelUnit);
+        grpLevel.Controls.Add(lblLevelRateTitle);
+        grpLevel.Controls.Add(lblLevelRate);
+        grpLevel.Controls.Add(progressLevel);
+        grpLevel.Controls.Add(lblLevelHighTitle);
+        grpLevel.Controls.Add(lblLevelHighVal);
+        grpLevel.Location = new Point(1486, 25);
+        grpLevel.Margin = new Padding(6, 5, 6, 5);
+        grpLevel.Name = "grpLevel";
+        grpLevel.Size = new Size(706, 280);
+        grpLevel.TabIndex = 3;
         // 
-        // lblCountTitle
+        // lblLevelTitle
         // 
-        lblCountTitle.AutoSize = true;
-        lblCountTitle.Font = new Font("微软雅黑", 11F);
-        lblCountTitle.ForeColor = Color.White;
-        lblCountTitle.Location = new Point(28, 20);
-        lblCountTitle.Margin = new Padding(6, 0, 6, 0);
-        lblCountTitle.Name = "lblCountTitle";
-        lblCountTitle.Size = new Size(78, 34);
-        lblCountTitle.TabIndex = 0;
-        lblCountTitle.Text = "当前产量";
+        lblLevelTitle.AutoSize = true;
+        lblLevelTitle.Font = new Font("微软雅黑", 11F);
+        lblLevelTitle.ForeColor = Color.White;
+        lblLevelTitle.Location = new Point(28, 20);
+        lblLevelTitle.Margin = new Padding(6, 0, 6, 0);
+        lblLevelTitle.Name = "lblLevelTitle";
+        lblLevelTitle.Size = new Size(119, 35);
+        lblLevelTitle.TabIndex = 0;
+        lblLevelTitle.Text = "废液液位";
         // 
-        // lblCount
+        // lblLevel
         // 
-        lblCount.Font = new Font("Consolas", 48F, FontStyle.Bold);
-        lblCount.ForeColor = Color.LimeGreen;
-        lblCount.Location = new Point(28, 60);
-        lblCount.Margin = new Padding(6, 0, 6, 0);
-        lblCount.Name = "lblCount";
-        lblCount.Size = new Size(650, 100);
-        lblCount.TabIndex = 1;
-        lblCount.Text = "0";
+        lblLevel.Font = new Font("Consolas", 48F, FontStyle.Bold);
+        lblLevel.ForeColor = Color.Cyan;
+        lblLevel.Location = new Point(28, 60);
+        lblLevel.Margin = new Padding(6, 0, 6, 0);
+        lblLevel.Name = "lblLevel";
+        lblLevel.Size = new Size(400, 120);
+        lblLevel.TabIndex = 1;
+        lblLevel.Text = "0.0";
         // 
-        // lblRateTitle
+        // lblLevelUnit
         // 
-        lblRateTitle.AutoSize = true;
-        lblRateTitle.Font = new Font("微软雅黑", 10F);
-        lblRateTitle.ForeColor = Color.WhiteSmoke;
-        lblRateTitle.Location = new Point(28, 170);
-        lblRateTitle.Margin = new Padding(6, 0, 6, 0);
-        lblRateTitle.Name = "lblRateTitle";
-        lblRateTitle.Size = new Size(78, 30);
-        lblRateTitle.TabIndex = 2;
-        lblRateTitle.Text = "完成率";
+        lblLevelUnit.AutoSize = true;
+        lblLevelUnit.Font = new Font("微软雅黑", 14F);
+        lblLevelUnit.ForeColor = Color.WhiteSmoke;
+        lblLevelUnit.Location = new Point(274, 96);
+        lblLevelUnit.Margin = new Padding(6, 0, 6, 0);
+        lblLevelUnit.Name = "lblLevelUnit";
+        lblLevelUnit.Size = new Size(81, 43);
+        lblLevelUnit.TabIndex = 2;
+        lblLevelUnit.Text = "mm";
         // 
-        // lblRate
+        // lblLevelRateTitle
         // 
-        lblRate.AutoSize = true;
-        lblRate.Font = new Font("微软雅黑", 14F, FontStyle.Bold);
-        lblRate.ForeColor = Color.Yellow;
-        lblRate.Location = new Point(120, 170);
-        lblRate.Margin = new Padding(6, 0, 6, 0);
-        lblRate.Name = "lblRate";
-        lblRate.Size = new Size(80, 40);
-        lblRate.TabIndex = 3;
-        lblRate.Text = "0.0%";
+        lblLevelRateTitle.AutoSize = true;
+        lblLevelRateTitle.Font = new Font("微软雅黑", 10F);
+        lblLevelRateTitle.ForeColor = Color.WhiteSmoke;
+        lblLevelRateTitle.Location = new Point(275, 170);
+        lblLevelRateTitle.Margin = new Padding(6, 0, 6, 0);
+        lblLevelRateTitle.Name = "lblLevelRateTitle";
+        lblLevelRateTitle.Size = new Size(110, 31);
+        lblLevelRateTitle.TabIndex = 3;
+        lblLevelRateTitle.Text = "液位占比";
         // 
-        // progressBar1
+        // lblLevelRate
         // 
-        progressBar1.Location = new Point(28, 210);
-        progressBar1.Margin = new Padding(6, 5, 6, 5);
-        progressBar1.Name = "progressBar1";
-        progressBar1.Size = new Size(650, 41);
-        progressBar1.TabIndex = 4;
+        lblLevelRate.AutoSize = true;
+        lblLevelRate.Font = new Font("微软雅黑", 14F, FontStyle.Bold);
+        lblLevelRate.ForeColor = Color.Yellow;
+        lblLevelRate.Location = new Point(408, 160);
+        lblLevelRate.Margin = new Padding(6, 0, 6, 0);
+        lblLevelRate.Name = "lblLevelRate";
+        lblLevelRate.Size = new Size(99, 44);
+        lblLevelRate.TabIndex = 4;
+        lblLevelRate.Text = "0.0%";
         // 
-        // lblTargetTitle
+        // progressLevel
         // 
-        lblTargetTitle.AutoSize = true;
-        lblTargetTitle.Font = new Font("微软雅黑", 10F);
-        lblTargetTitle.ForeColor = Color.WhiteSmoke;
-        lblTargetTitle.Location = new Point(500, 170);
-        lblTargetTitle.Margin = new Padding(6, 0, 6, 0);
-        lblTargetTitle.Name = "lblTargetTitle";
-        lblTargetTitle.Size = new Size(78, 30);
-        lblTargetTitle.TabIndex = 5;
-        lblTargetTitle.Text = "目标产量";
+        progressLevel.Location = new Point(26, 215);
+        progressLevel.Margin = new Padding(6, 5, 6, 5);
+        progressLevel.Name = "progressLevel";
+        progressLevel.Size = new Size(500, 41);
+        progressLevel.TabIndex = 5;
         // 
-        // lblTarget
+        // lblLevelHighTitle
         // 
-        lblTarget.AutoSize = true;
-        lblTarget.Font = new Font("微软雅黑", 14F, FontStyle.Bold);
-        lblTarget.ForeColor = Color.White;
-        lblTarget.Location = new Point(600, 170);
-        lblTarget.Margin = new Padding(6, 0, 6, 0);
-        lblTarget.Name = "lblTarget";
-        lblTarget.Size = new Size(60, 40);
-        lblTarget.TabIndex = 6;
-        lblTarget.Text = "0";
+        lblLevelHighTitle.AutoSize = true;
+        lblLevelHighTitle.Font = new Font("微软雅黑", 10F);
+        lblLevelHighTitle.ForeColor = Color.Red;
+        lblLevelHighTitle.Location = new Point(538, 170);
+        lblLevelHighTitle.Margin = new Padding(6, 0, 6, 0);
+        lblLevelHighTitle.Name = "lblLevelHighTitle";
+        lblLevelHighTitle.Size = new Size(110, 31);
+        lblLevelHighTitle.TabIndex = 6;
+        lblLevelHighTitle.Text = "高位报警";
+        // 
+        // lblLevelHighVal
+        // 
+        lblLevelHighVal.AutoSize = true;
+        lblLevelHighVal.Font = new Font("微软雅黑", 14F, FontStyle.Bold);
+        lblLevelHighVal.ForeColor = Color.Red;
+        lblLevelHighVal.Location = new Point(538, 215);
+        lblLevelHighVal.Margin = new Padding(6, 0, 6, 0);
+        lblLevelHighVal.Name = "lblLevelHighVal";
+        lblLevelHighVal.Size = new Size(143, 44);
+        lblLevelHighVal.TabIndex = 7;
+        lblLevelHighVal.Text = "450mm";
         // 
         // grpTemp
         // 
@@ -359,7 +409,7 @@ partial class DashboardForm
         lblTempTitle.Location = new Point(28, 20);
         lblTempTitle.Margin = new Padding(6, 0, 6, 0);
         lblTempTitle.Name = "lblTempTitle";
-        lblTempTitle.Size = new Size(78, 34);
+        lblTempTitle.Size = new Size(111, 35);
         lblTempTitle.TabIndex = 0;
         lblTempTitle.Text = "温度(℃)";
         // 
@@ -367,7 +417,7 @@ partial class DashboardForm
         // 
         lblTemp.Font = new Font("Consolas", 36F, FontStyle.Bold);
         lblTemp.ForeColor = Color.Red;
-        lblTemp.Location = new Point(28, 60);
+        lblTemp.Location = new Point(0, 134);
         lblTemp.Margin = new Padding(6, 0, 6, 0);
         lblTemp.Name = "lblTemp";
         lblTemp.Size = new Size(400, 80);
@@ -393,7 +443,7 @@ partial class DashboardForm
         lblPressTitle.Location = new Point(28, 20);
         lblPressTitle.Margin = new Padding(6, 0, 6, 0);
         lblPressTitle.Name = "lblPressTitle";
-        lblPressTitle.Size = new Size(90, 34);
+        lblPressTitle.Size = new Size(140, 35);
         lblPressTitle.TabIndex = 0;
         lblPressTitle.Text = "压力(MPa)";
         // 
@@ -401,68 +451,414 @@ partial class DashboardForm
         // 
         lblPress.Font = new Font("Consolas", 36F, FontStyle.Bold);
         lblPress.ForeColor = Color.DodgerBlue;
-        lblPress.Location = new Point(28, 60);
+        lblPress.Location = new Point(19, 128);
         lblPress.Margin = new Padding(6, 0, 6, 0);
         lblPress.Name = "lblPress";
         lblPress.Size = new Size(400, 80);
         lblPress.TabIndex = 1;
         lblPress.Text = "0.00";
         // 
-        // grpSpeed
+        // grpFlow
         // 
-        grpSpeed.BackColor = Color.FromArgb(25, 40, 65);
-        grpSpeed.Controls.Add(lblSpeedTitle);
-        grpSpeed.Controls.Add(lblSpeed);
-        grpSpeed.Location = new Point(1003, 25);
-        grpSpeed.Margin = new Padding(6, 5, 6, 5);
-        grpSpeed.Name = "grpSpeed";
-        grpSpeed.Size = new Size(464, 280);
-        grpSpeed.TabIndex = 2;
+        grpFlow.BackColor = Color.FromArgb(25, 40, 65);
+        grpFlow.Controls.Add(lblFlowTitle);
+        grpFlow.Controls.Add(lblFlow);
+        grpFlow.Location = new Point(1003, 25);
+        grpFlow.Margin = new Padding(6, 5, 6, 5);
+        grpFlow.Name = "grpFlow";
+        grpFlow.Size = new Size(464, 280);
+        grpFlow.TabIndex = 2;
         // 
-        // lblSpeedTitle
+        // lblFlowTitle
         // 
-        lblSpeedTitle.AutoSize = true;
-        lblSpeedTitle.Font = new Font("微软雅黑", 11F);
-        lblSpeedTitle.ForeColor = Color.White;
-        lblSpeedTitle.Location = new Point(28, 20);
-        lblSpeedTitle.Margin = new Padding(6, 0, 6, 0);
-        lblSpeedTitle.Name = "lblSpeedTitle";
-        lblSpeedTitle.Size = new Size(84, 34);
-        lblSpeedTitle.TabIndex = 0;
-        lblSpeedTitle.Text = "转速(rpm)";
+        lblFlowTitle.AutoSize = true;
+        lblFlowTitle.Font = new Font("微软雅黑", 11F);
+        lblFlowTitle.ForeColor = Color.White;
+        lblFlowTitle.Location = new Point(28, 20);
+        lblFlowTitle.Margin = new Padding(6, 0, 6, 0);
+        lblFlowTitle.Name = "lblFlowTitle";
+        lblFlowTitle.Size = new Size(156, 35);
+        lblFlowTitle.TabIndex = 0;
+        lblFlowTitle.Text = "流量(L/min)";
         // 
-        // lblSpeed
+        // lblFlow
         // 
-        lblSpeed.Font = new Font("Consolas", 36F, FontStyle.Bold);
-        lblSpeed.ForeColor = Color.LimeGreen;
-        lblSpeed.Location = new Point(28, 60);
-        lblSpeed.Margin = new Padding(6, 0, 6, 0);
-        lblSpeed.Name = "lblSpeed";
-        lblSpeed.Size = new Size(400, 80);
-        lblSpeed.TabIndex = 1;
-        lblSpeed.Text = "0";
+        lblFlow.Font = new Font("Consolas", 36F, FontStyle.Bold);
+        lblFlow.ForeColor = Color.LimeGreen;
+        lblFlow.Location = new Point(28, 134);
+        lblFlow.Margin = new Padding(6, 0, 6, 0);
+        lblFlow.Name = "lblFlow";
+        lblFlow.Size = new Size(400, 80);
+        lblFlow.TabIndex = 1;
+        lblFlow.Text = "0.00";
+        // 
+        // panelControl
+        // 
+        panelControl.BackColor = Color.FromArgb(12, 22, 40);
+        panelControl.Dock = DockStyle.Top;
+        panelControl.Location = new Point(0, 510);
+        panelControl.Margin = new Padding(6, 5, 6, 5);
+        panelControl.Name = "panelControl";
+        panelControl.Size = new Size(2448, 66);
+        panelControl.TabIndex = 1;
+        // 
+        // grpHeating
+        // 
+        grpHeating.BackColor = Color.FromArgb(25, 40, 65);
+        grpHeating.Controls.Add(lblHeatingTitle);
+        grpHeating.Controls.Add(btnHeating);
+        grpHeating.Controls.Add(lblHeatingStatus);
+        grpHeating.Controls.Add(lblPowerTitle);
+        grpHeating.Controls.Add(numPowerSet);
+        grpHeating.Controls.Add(lblPowerUnit);
+        grpHeating.Controls.Add(btnPowerApply);
+        grpHeating.Controls.Add(lblPowerCurrent);
+        grpHeating.Controls.Add(lblPowerCurrentVal);
+        grpHeating.Location = new Point(34, 25);
+        grpHeating.Margin = new Padding(6, 5, 6, 5);
+        grpHeating.Name = "grpHeating";
+        grpHeating.Size = new Size(670, 185);
+        grpHeating.TabIndex = 0;
+        // 
+        // lblHeatingTitle
+        // 
+        lblHeatingTitle.AutoSize = true;
+        lblHeatingTitle.Font = new Font("微软雅黑", 11F);
+        lblHeatingTitle.ForeColor = Color.Yellow;
+        lblHeatingTitle.Location = new Point(15, 10);
+        lblHeatingTitle.Margin = new Padding(6, 0, 6, 0);
+        lblHeatingTitle.Name = "lblHeatingTitle";
+        lblHeatingTitle.Size = new Size(119, 35);
+        lblHeatingTitle.TabIndex = 0;
+        lblHeatingTitle.Text = "加热控制";
+        // 
+        // btnHeating
+        // 
+        btnHeating.BackColor = Color.FromArgb(200, 80, 80);
+        btnHeating.FlatStyle = FlatStyle.Flat;
+        btnHeating.Font = new Font("微软雅黑", 11F, FontStyle.Bold);
+        btnHeating.ForeColor = Color.White;
+        btnHeating.Location = new Point(15, 117);
+        btnHeating.Margin = new Padding(6, 5, 6, 5);
+        btnHeating.Name = "btnHeating";
+        btnHeating.Size = new Size(160, 45);
+        btnHeating.TabIndex = 1;
+        btnHeating.Text = "开启加热";
+        btnHeating.UseVisualStyleBackColor = false;
+        btnHeating.Click += btnHeating_Click;
+        // 
+        // lblHeatingStatus
+        // 
+        lblHeatingStatus.AutoSize = true;
+        lblHeatingStatus.Font = new Font("微软雅黑", 11F);
+        lblHeatingStatus.ForeColor = Color.Red;
+        lblHeatingStatus.Location = new Point(41, 77);
+        lblHeatingStatus.Margin = new Padding(6, 0, 6, 0);
+        lblHeatingStatus.Name = "lblHeatingStatus";
+        lblHeatingStatus.Size = new Size(93, 35);
+        lblHeatingStatus.TabIndex = 2;
+        lblHeatingStatus.Text = "已关闭";
+        // 
+        // lblPowerTitle
+        // 
+        lblPowerTitle.AutoSize = true;
+        lblPowerTitle.Font = new Font("微软雅黑", 10F);
+        lblPowerTitle.ForeColor = Color.Yellow;
+        lblPowerTitle.Location = new Point(260, 10);
+        lblPowerTitle.Margin = new Padding(6, 0, 6, 0);
+        lblPowerTitle.Name = "lblPowerTitle";
+        lblPowerTitle.Size = new Size(110, 31);
+        lblPowerTitle.TabIndex = 3;
+        lblPowerTitle.Text = "激光功率";
+        // 
+        // numPowerSet
+        // 
+        numPowerSet.BackColor = Color.FromArgb(45, 50, 70);
+        numPowerSet.Font = new Font("Consolas", 12F);
+        numPowerSet.ForeColor = Color.White;
+        numPowerSet.Increment = new decimal(new int[] { 50, 0, 0, 0 });
+        numPowerSet.Location = new Point(260, 122);
+        numPowerSet.Margin = new Padding(6, 5, 6, 5);
+        numPowerSet.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+        numPowerSet.Name = "numPowerSet";
+        numPowerSet.Size = new Size(120, 40);
+        numPowerSet.TabIndex = 4;
+        // 
+        // lblPowerUnit
+        // 
+        lblPowerUnit.AutoSize = true;
+        lblPowerUnit.Font = new Font("微软雅黑", 11F);
+        lblPowerUnit.ForeColor = Color.White;
+        lblPowerUnit.Location = new Point(392, 127);
+        lblPowerUnit.Margin = new Padding(6, 0, 6, 0);
+        lblPowerUnit.Name = "lblPowerUnit";
+        lblPowerUnit.Size = new Size(41, 35);
+        lblPowerUnit.TabIndex = 5;
+        lblPowerUnit.Text = "W";
+        // 
+        // btnPowerApply
+        // 
+        btnPowerApply.BackColor = Color.FromArgb(60, 100, 180);
+        btnPowerApply.FlatStyle = FlatStyle.Flat;
+        btnPowerApply.Font = new Font("微软雅黑", 10F);
+        btnPowerApply.ForeColor = Color.White;
+        btnPowerApply.Location = new Point(500, 120);
+        btnPowerApply.Margin = new Padding(6, 5, 6, 5);
+        btnPowerApply.Name = "btnPowerApply";
+        btnPowerApply.Size = new Size(80, 40);
+        btnPowerApply.TabIndex = 6;
+        btnPowerApply.Text = "应用";
+        btnPowerApply.UseVisualStyleBackColor = false;
+        btnPowerApply.Click += btnPowerApply_Click;
+        // 
+        // lblPowerCurrent
+        // 
+        lblPowerCurrent.AutoSize = true;
+        lblPowerCurrent.Font = new Font("微软雅黑", 10F);
+        lblPowerCurrent.ForeColor = Color.WhiteSmoke;
+        lblPowerCurrent.Location = new Point(471, 34);
+        lblPowerCurrent.Margin = new Padding(6, 0, 6, 0);
+        lblPowerCurrent.Name = "lblPowerCurrent";
+        lblPowerCurrent.Size = new Size(68, 31);
+        lblPowerCurrent.TabIndex = 7;
+        lblPowerCurrent.Text = "当前:";
+        // 
+        // lblPowerCurrentVal
+        // 
+        lblPowerCurrentVal.AutoSize = true;
+        lblPowerCurrentVal.Font = new Font("Consolas", 12F, FontStyle.Bold);
+        lblPowerCurrentVal.ForeColor = Color.LimeGreen;
+        lblPowerCurrentVal.Location = new Point(589, 32);
+        lblPowerCurrentVal.Margin = new Padding(6, 0, 6, 0);
+        lblPowerCurrentVal.Name = "lblPowerCurrentVal";
+        lblPowerCurrentVal.Size = new Size(30, 33);
+        lblPowerCurrentVal.TabIndex = 8;
+        lblPowerCurrentVal.Text = "0";
+        // 
+        // grpSpray
+        // 
+        grpSpray.BackColor = Color.FromArgb(25, 40, 65);
+        grpSpray.Controls.Add(lblSprayTitle);
+        grpSpray.Controls.Add(btnSpray);
+        grpSpray.Controls.Add(lblSprayStatus);
+        grpSpray.Location = new Point(807, 25);
+        grpSpray.Margin = new Padding(6, 5, 6, 5);
+        grpSpray.Name = "grpSpray";
+        grpSpray.Size = new Size(433, 185);
+        grpSpray.TabIndex = 1;
+        // 
+        // lblSprayTitle
+        // 
+        lblSprayTitle.AutoSize = true;
+        lblSprayTitle.Font = new Font("微软雅黑", 11F);
+        lblSprayTitle.ForeColor = Color.Cyan;
+        lblSprayTitle.Location = new Point(95, 46);
+        lblSprayTitle.Margin = new Padding(6, 0, 6, 0);
+        lblSprayTitle.Name = "lblSprayTitle";
+        lblSprayTitle.Size = new Size(119, 35);
+        lblSprayTitle.TabIndex = 0;
+        lblSprayTitle.Text = "喷射控制";
+        // 
+        // btnSpray
+        // 
+        btnSpray.BackColor = Color.FromArgb(200, 80, 80);
+        btnSpray.FlatStyle = FlatStyle.Flat;
+        btnSpray.Font = new Font("微软雅黑", 11F, FontStyle.Bold);
+        btnSpray.ForeColor = Color.White;
+        btnSpray.Location = new Point(90, 118);
+        btnSpray.Margin = new Padding(6, 5, 6, 5);
+        btnSpray.Name = "btnSpray";
+        btnSpray.Size = new Size(160, 45);
+        btnSpray.TabIndex = 1;
+        btnSpray.Text = "开启喷射";
+        btnSpray.UseVisualStyleBackColor = false;
+        btnSpray.Click += btnSpray_Click;
+        // 
+        // lblSprayStatus
+        // 
+        lblSprayStatus.AutoSize = true;
+        lblSprayStatus.Font = new Font("微软雅黑", 11F);
+        lblSprayStatus.ForeColor = Color.Red;
+        lblSprayStatus.Location = new Point(295, 118);
+        lblSprayStatus.Margin = new Padding(6, 0, 6, 0);
+        lblSprayStatus.Name = "lblSprayStatus";
+        lblSprayStatus.Size = new Size(93, 35);
+        lblSprayStatus.TabIndex = 2;
+        lblSprayStatus.Text = "已关闭";
+        // 
+        // grpFlowControl
+        // 
+        grpFlowControl.BackColor = Color.FromArgb(25, 40, 65);
+        grpFlowControl.Controls.Add(lblFlowControlTitle);
+        grpFlowControl.Controls.Add(numFlowSet);
+        grpFlowControl.Controls.Add(lblFlowSetUnit);
+        grpFlowControl.Controls.Add(btnFlowApply);
+        grpFlowControl.Controls.Add(lblFlowCurrent);
+        grpFlowControl.Controls.Add(lblFlowCurrentVal);
+        grpFlowControl.Location = new Point(34, 272);
+        grpFlowControl.Margin = new Padding(6, 5, 6, 5);
+        grpFlowControl.Name = "grpFlowControl";
+        grpFlowControl.Size = new Size(669, 185);
+        grpFlowControl.TabIndex = 2;
+        // 
+        // lblFlowControlTitle
+        // 
+        lblFlowControlTitle.AutoSize = true;
+        lblFlowControlTitle.Font = new Font("微软雅黑", 11F);
+        lblFlowControlTitle.ForeColor = Color.LimeGreen;
+        lblFlowControlTitle.Location = new Point(14, 31);
+        lblFlowControlTitle.Margin = new Padding(6, 0, 6, 0);
+        lblFlowControlTitle.Name = "lblFlowControlTitle";
+        lblFlowControlTitle.Size = new Size(119, 35);
+        lblFlowControlTitle.TabIndex = 0;
+        lblFlowControlTitle.Text = "流量控制";
+        // 
+        // numFlowSet
+        // 
+        numFlowSet.BackColor = Color.FromArgb(45, 50, 70);
+        numFlowSet.DecimalPlaces = 1;
+        numFlowSet.Font = new Font("Consolas", 12F);
+        numFlowSet.ForeColor = Color.White;
+        numFlowSet.Increment = new decimal(new int[] { 1, 0, 0, 65536 });
+        numFlowSet.Location = new Point(25, 123);
+        numFlowSet.Margin = new Padding(6, 5, 6, 5);
+        numFlowSet.Name = "numFlowSet";
+        numFlowSet.Size = new Size(120, 40);
+        numFlowSet.TabIndex = 1;
+        // 
+        // lblFlowSetUnit
+        // 
+        lblFlowSetUnit.AutoSize = true;
+        lblFlowSetUnit.Font = new Font("微软雅黑", 11F);
+        lblFlowSetUnit.ForeColor = Color.White;
+        lblFlowSetUnit.Location = new Point(178, 128);
+        lblFlowSetUnit.Margin = new Padding(6, 0, 6, 0);
+        lblFlowSetUnit.Name = "lblFlowSetUnit";
+        lblFlowSetUnit.Size = new Size(86, 35);
+        lblFlowSetUnit.TabIndex = 2;
+        lblFlowSetUnit.Text = "L/min";
+        // 
+        // btnFlowApply
+        // 
+        btnFlowApply.BackColor = Color.FromArgb(60, 100, 180);
+        btnFlowApply.FlatStyle = FlatStyle.Flat;
+        btnFlowApply.Font = new Font("微软雅黑", 10F);
+        btnFlowApply.ForeColor = Color.White;
+        btnFlowApply.Location = new Point(391, 123);
+        btnFlowApply.Margin = new Padding(6, 5, 6, 5);
+        btnFlowApply.Name = "btnFlowApply";
+        btnFlowApply.Size = new Size(80, 40);
+        btnFlowApply.TabIndex = 3;
+        btnFlowApply.Text = "应用";
+        btnFlowApply.UseVisualStyleBackColor = false;
+        btnFlowApply.Click += btnFlowApply_Click;
+        // 
+        // lblFlowCurrent
+        // 
+        lblFlowCurrent.AutoSize = true;
+        lblFlowCurrent.Font = new Font("微软雅黑", 10F);
+        lblFlowCurrent.ForeColor = Color.WhiteSmoke;
+        lblFlowCurrent.Location = new Point(389, 35);
+        lblFlowCurrent.Margin = new Padding(6, 0, 6, 0);
+        lblFlowCurrent.Name = "lblFlowCurrent";
+        lblFlowCurrent.Size = new Size(68, 31);
+        lblFlowCurrent.TabIndex = 4;
+        lblFlowCurrent.Text = "当前:";
+        // 
+        // lblFlowCurrentVal
+        // 
+        lblFlowCurrentVal.AutoSize = true;
+        lblFlowCurrentVal.Font = new Font("Consolas", 12F, FontStyle.Bold);
+        lblFlowCurrentVal.ForeColor = Color.LimeGreen;
+        lblFlowCurrentVal.Location = new Point(523, 35);
+        lblFlowCurrentVal.Margin = new Padding(6, 0, 6, 0);
+        lblFlowCurrentVal.Name = "lblFlowCurrentVal";
+        lblFlowCurrentVal.Size = new Size(75, 33);
+        lblFlowCurrentVal.TabIndex = 5;
+        lblFlowCurrentVal.Text = "0.00";
+        // 
+        // grpSync
+        // 
+        grpSync.BackColor = Color.FromArgb(25, 40, 65);
+        grpSync.Controls.Add(lblSyncTitle);
+        grpSync.Controls.Add(btnSync);
+        grpSync.Controls.Add(lblSyncStatus);
+        grpSync.Location = new Point(808, 272);
+        grpSync.Margin = new Padding(6, 5, 6, 5);
+        grpSync.Name = "grpSync";
+        grpSync.Size = new Size(432, 185);
+        grpSync.TabIndex = 3;
+        // 
+        // lblSyncTitle
+        // 
+        lblSyncTitle.AutoSize = true;
+        lblSyncTitle.Font = new Font("微软雅黑", 11F);
+        lblSyncTitle.ForeColor = Color.Magenta;
+        lblSyncTitle.Location = new Point(26, 46);
+        lblSyncTitle.Margin = new Padding(6, 0, 6, 0);
+        lblSyncTitle.Name = "lblSyncTitle";
+        lblSyncTitle.Size = new Size(171, 35);
+        lblSyncTitle.TabIndex = 0;
+        lblSyncTitle.Text = "同步触发控制";
+        // 
+        // btnSync
+        // 
+        btnSync.BackColor = Color.FromArgb(60, 100, 180);
+        btnSync.FlatStyle = FlatStyle.Flat;
+        btnSync.Font = new Font("微软雅黑", 11F, FontStyle.Bold);
+        btnSync.ForeColor = Color.White;
+        btnSync.Location = new Point(26, 114);
+        btnSync.Margin = new Padding(6, 5, 6, 5);
+        btnSync.Name = "btnSync";
+        btnSync.Size = new Size(160, 45);
+        btnSync.TabIndex = 1;
+        btnSync.Text = "触发同步";
+        btnSync.UseVisualStyleBackColor = false;
+        btnSync.Click += btnSync_Click;
+        // 
+        // lblSyncStatus
+        // 
+        lblSyncStatus.AutoSize = true;
+        lblSyncStatus.Font = new Font("微软雅黑", 11F);
+        lblSyncStatus.ForeColor = Color.WhiteSmoke;
+        lblSyncStatus.Location = new Point(248, 124);
+        lblSyncStatus.Margin = new Padding(6, 0, 6, 0);
+        lblSyncStatus.Name = "lblSyncStatus";
+        lblSyncStatus.Size = new Size(119, 35);
+        lblSyncStatus.TabIndex = 2;
+        lblSyncStatus.Text = "等待触发";
         // 
         // panelRight
         // 
         panelRight.BackColor = Color.FromArgb(12, 22, 40);
         panelRight.Controls.Add(grpAlarm);
         panelRight.Dock = DockStyle.Right;
-        panelRight.Location = new Point(1594, 510);
+        panelRight.Location = new Point(1138, 576);
         panelRight.Margin = new Padding(6, 5, 6, 5);
         panelRight.Name = "panelRight";
-        panelRight.Size = new Size(854, 958);
+        panelRight.Size = new Size(1310, 892);
         panelRight.TabIndex = 1;
         // 
         // grpAlarm
         // 
         grpAlarm.BackColor = Color.FromArgb(20, 35, 60);
-        grpAlarm.Controls.Add(dgvAlarm);
+        grpAlarm.Controls.Add(panel2);
+        grpAlarm.Controls.Add(panel1);
         grpAlarm.Dock = DockStyle.Fill;
         grpAlarm.Location = new Point(0, 0);
         grpAlarm.Margin = new Padding(6, 5, 6, 5);
         grpAlarm.Name = "grpAlarm";
-        grpAlarm.Size = new Size(854, 958);
+        grpAlarm.Size = new Size(1310, 892);
         grpAlarm.TabIndex = 0;
+        // 
+        // panel2
+        // 
+        panel2.Controls.Add(dgvAlarm);
+        panel2.Dock = DockStyle.Fill;
+        panel2.Location = new Point(0, 487);
+        panel2.Name = "panel2";
+        panel2.Size = new Size(1310, 405);
+        panel2.TabIndex = 3;
         // 
         // dgvAlarm
         // 
@@ -497,7 +893,7 @@ partial class DashboardForm
         dgvAlarm.RowHeadersVisible = false;
         dgvAlarm.RowHeadersWidth = 72;
         dgvAlarm.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvAlarm.Size = new Size(854, 958);
+        dgvAlarm.Size = new Size(1310, 405);
         dgvAlarm.TabIndex = 1;
         // 
         // colAlarmTime
@@ -539,15 +935,27 @@ partial class DashboardForm
         colAlarmState.ReadOnly = true;
         colAlarmState.Width = 101;
         // 
+        // panel1
+        // 
+        panel1.Controls.Add(grpSync);
+        panel1.Controls.Add(grpFlowControl);
+        panel1.Controls.Add(grpSpray);
+        panel1.Controls.Add(grpHeating);
+        panel1.Dock = DockStyle.Top;
+        panel1.Location = new Point(0, 0);
+        panel1.Name = "panel1";
+        panel1.Size = new Size(1310, 487);
+        panel1.TabIndex = 2;
+        // 
         // panelChart
         // 
         panelChart.BackColor = Color.FromArgb(12, 22, 40);
         panelChart.Controls.Add(cartesianChart);
         panelChart.Dock = DockStyle.Fill;
-        panelChart.Location = new Point(0, 510);
+        panelChart.Location = new Point(0, 576);
         panelChart.Margin = new Padding(6, 5, 6, 5);
         panelChart.Name = "panelChart";
-        panelChart.Size = new Size(1594, 958);
+        panelChart.Size = new Size(1138, 892);
         panelChart.TabIndex = 0;
         // 
         // cartesianChart
@@ -574,7 +982,7 @@ partial class DashboardForm
         cartesianChart.Margin = new Padding(6, 5, 6, 5);
         cartesianChart.MatchAxesScreenDataRatio = false;
         cartesianChart.Name = "cartesianChart";
-        cartesianChart.Size = new Size(1594, 958);
+        cartesianChart.Size = new Size(1138, 892);
         cartesianChart.TabIndex = 1;
         skDefaultTooltip1.AnimationsSpeed = TimeSpan.Parse("00:00:00.1500000");
         skDefaultTooltip1.Content = null;
@@ -611,6 +1019,7 @@ partial class DashboardForm
         ClientSize = new Size(2448, 1468);
         Controls.Add(panelChart);
         Controls.Add(panelRight);
+        Controls.Add(panelControl);
         Controls.Add(panelGauges);
         Controls.Add(panelLeds);
         Controls.Add(panelHeader);
@@ -623,15 +1032,31 @@ partial class DashboardForm
         panelHeader.ResumeLayout(false);
         panelHeader.PerformLayout();
         panelLeds.ResumeLayout(false);
+        panelLeds.PerformLayout();
         panelGauges.ResumeLayout(false);
-        grpCount.ResumeLayout(false);
-        grpCount.PerformLayout();
+        grpLevel.ResumeLayout(false);
+        grpLevel.PerformLayout();
         grpTemp.ResumeLayout(false);
+        grpTemp.PerformLayout();
         grpPress.ResumeLayout(false);
-        grpSpeed.ResumeLayout(false);
+        grpPress.PerformLayout();
+        grpFlow.ResumeLayout(false);
+        grpFlow.PerformLayout();
+        grpHeating.ResumeLayout(false);
+        grpHeating.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)numPowerSet).EndInit();
+        grpSpray.ResumeLayout(false);
+        grpSpray.PerformLayout();
+        grpFlowControl.ResumeLayout(false);
+        grpFlowControl.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)numFlowSet).EndInit();
+        grpSync.ResumeLayout(false);
+        grpSync.PerformLayout();
         panelRight.ResumeLayout(false);
         grpAlarm.ResumeLayout(false);
+        panel2.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)dgvAlarm).EndInit();
+        panel1.ResumeLayout(false);
         panelChart.ResumeLayout(false);
         ResumeLayout(false);
     }
@@ -667,23 +1092,50 @@ partial class DashboardForm
     private System.Windows.Forms.Panel ledPlc;
     private System.Windows.Forms.Label lblLedPlc;
     private System.Windows.Forms.Panel panelGauges;
+    private System.Windows.Forms.Panel grpLevel;
+    private System.Windows.Forms.Label lblLevelTitle;
+    private System.Windows.Forms.Label lblLevel;
+    private System.Windows.Forms.Label lblLevelUnit;
+    private System.Windows.Forms.Label lblLevelRateTitle;
+    private System.Windows.Forms.Label lblLevelRate;
+    private System.Windows.Forms.ProgressBar progressLevel;
+    private System.Windows.Forms.Label lblLevelHighTitle;
+    private System.Windows.Forms.Label lblLevelHighVal;
     private System.Windows.Forms.Panel grpTemp;
     private System.Windows.Forms.Label lblTempTitle;
     private System.Windows.Forms.Label lblTemp;
     private System.Windows.Forms.Panel grpPress;
     private System.Windows.Forms.Label lblPressTitle;
     private System.Windows.Forms.Label lblPress;
-    private System.Windows.Forms.Panel grpSpeed;
-    private System.Windows.Forms.Label lblSpeedTitle;
-    private System.Windows.Forms.Label lblSpeed;
-    private System.Windows.Forms.Panel grpCount;
-    private System.Windows.Forms.Label lblCountTitle;
-    private System.Windows.Forms.Label lblCount;
-    private System.Windows.Forms.Label lblRateTitle;
-    private System.Windows.Forms.Label lblRate;
-    private System.Windows.Forms.ProgressBar progressBar1;
-    private System.Windows.Forms.Label lblTarget;
-    private System.Windows.Forms.Label lblTargetTitle;
+    private System.Windows.Forms.Panel grpFlow;
+    private System.Windows.Forms.Label lblFlowTitle;
+    private System.Windows.Forms.Label lblFlow;
+    private System.Windows.Forms.Panel panelControl;
+    private System.Windows.Forms.Panel grpHeating;
+    private System.Windows.Forms.Label lblHeatingTitle;
+    private System.Windows.Forms.Button btnHeating;
+    private System.Windows.Forms.Label lblHeatingStatus;
+    private System.Windows.Forms.Label lblPowerTitle;
+    private System.Windows.Forms.NumericUpDown numPowerSet;
+    private System.Windows.Forms.Label lblPowerUnit;
+    private System.Windows.Forms.Button btnPowerApply;
+    private System.Windows.Forms.Label lblPowerCurrent;
+    private System.Windows.Forms.Label lblPowerCurrentVal;
+    private System.Windows.Forms.Panel grpSpray;
+    private System.Windows.Forms.Label lblSprayTitle;
+    private System.Windows.Forms.Button btnSpray;
+    private System.Windows.Forms.Label lblSprayStatus;
+    private System.Windows.Forms.Panel grpFlowControl;
+    private System.Windows.Forms.Label lblFlowControlTitle;
+    private System.Windows.Forms.NumericUpDown numFlowSet;
+    private System.Windows.Forms.Label lblFlowSetUnit;
+    private System.Windows.Forms.Button btnFlowApply;
+    private System.Windows.Forms.Label lblFlowCurrent;
+    private System.Windows.Forms.Label lblFlowCurrentVal;
+    private System.Windows.Forms.Panel grpSync;
+    private System.Windows.Forms.Label lblSyncTitle;
+    private System.Windows.Forms.Button btnSync;
+    private System.Windows.Forms.Label lblSyncStatus;
     private System.Windows.Forms.Panel panelRight;
     private System.Windows.Forms.Panel grpAlarm;
     private System.Windows.Forms.DataGridView dgvAlarm;
@@ -695,4 +1147,6 @@ partial class DashboardForm
     private LiveChartsCore.SkiaSharpView.WinForms.CartesianChart cartesianChart;
     private System.Windows.Forms.Timer tmrRefresh;
     private System.Windows.Forms.Timer tmrAlarm;
+    private Panel panel1;
+    private Panel panel2;
 }

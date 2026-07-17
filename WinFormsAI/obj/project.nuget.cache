@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ybDBKvGZT2U=",
+  "dgSpecHash": "DwYmgoy1BlY=",
   "success": true,
-  "projectFilePath": "e:\\CODE\\WinFormsAI\\WinFormsAI\\WinFormsAI.csproj",
+  "projectFilePath": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\WinFormsAI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\ZJT\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\ZJT\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
@@ -129,9 +129,9 @@
       "code": "NU1603",
       "level": "Warning",
       "message": "WinFormsAI 依赖于 SqlSugarCore (>= 5.1.4.186)，但没有找到 SqlSugarCore 5.1.4.186。已改为解析 SqlSugarCore 5.1.4.187。",
-      "projectPath": "e:\\CODE\\WinFormsAI\\WinFormsAI\\WinFormsAI.csproj",
+      "projectPath": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\WinFormsAI.csproj",
       "warningLevel": 1,
-      "filePath": "e:\\CODE\\WinFormsAI\\WinFormsAI\\WinFormsAI.csproj",
+      "filePath": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\WinFormsAI.csproj",
       "libraryId": "SqlSugarCore",
       "targetGraphs": [
         "net8.0-windows"
@@ -141,9 +141,9 @@
       "code": "NU1701",
       "level": "Warning",
       "message": "已使用“.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1”而不是项目目标框架“net8.0-windows7.0”还原包“OpenTK 3.1.0”。此包可能与项目不完全兼容。",
-      "projectPath": "e:\\CODE\\WinFormsAI\\WinFormsAI\\WinFormsAI.csproj",
+      "projectPath": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\WinFormsAI.csproj",
       "warningLevel": 1,
-      "filePath": "e:\\CODE\\WinFormsAI\\WinFormsAI\\WinFormsAI.csproj",
+      "filePath": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\WinFormsAI.csproj",
       "libraryId": "OpenTK",
       "targetGraphs": [
         "net8.0-windows"
@@ -153,9 +153,9 @@
       "code": "NU1701",
       "level": "Warning",
       "message": "已使用“.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1”而不是项目目标框架“net8.0-windows7.0”还原包“OpenTK.GLControl 3.1.0”。此包可能与项目不完全兼容。",
-      "projectPath": "e:\\CODE\\WinFormsAI\\WinFormsAI\\WinFormsAI.csproj",
+      "projectPath": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\WinFormsAI.csproj",
       "warningLevel": 1,
-      "filePath": "e:\\CODE\\WinFormsAI\\WinFormsAI\\WinFormsAI.csproj",
+      "filePath": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\WinFormsAI.csproj",
       "libraryId": "OpenTK.GLControl",
       "targetGraphs": [
         "net8.0-windows"
@@ -165,9 +165,9 @@
       "code": "NU1701",
       "level": "Warning",
       "message": "已使用“.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1”而不是项目目标框架“net8.0-windows7.0”还原包“SkiaSharp.Views.WindowsForms 3.119.0”。此包可能与项目不完全兼容。",
-      "projectPath": "e:\\CODE\\WinFormsAI\\WinFormsAI\\WinFormsAI.csproj",
+      "projectPath": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\WinFormsAI.csproj",
       "warningLevel": 1,
-      "filePath": "e:\\CODE\\WinFormsAI\\WinFormsAI\\WinFormsAI.csproj",
+      "filePath": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\WinFormsAI.csproj",
       "libraryId": "SkiaSharp.Views.WindowsForms",
       "targetGraphs": [
         "net8.0-windows"

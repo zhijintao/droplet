@@ -6,7 +6,7 @@ using WinFormsAI.Entities;
 namespace WinFormsAI.Forms;
 
 /// <summary>
-/// 报警管理窗体：左侧为报警定义管理（增删改 + 启用/禁用）；
+/// 液滴实验报警管理窗体：左侧为液滴实验报警定义管理（增删改 + 启用/禁用）；
 /// 右侧通过 Tab 切换“实时报警（未确认）”与“历史报警（含已恢复）”，
 /// 支持单条/批量确认、时间段查询、按等级筛选、CSV 导出。
 /// </summary>
@@ -17,7 +17,7 @@ public partial class AlarmManageForm : Form
     public AlarmManageForm()
     {
         InitializeComponent();
-        Text = "报警管理";
+        Text = "液滴实验报警管理";
         StartPosition = FormStartPosition.CenterScreen;
         WindowState = FormWindowState.Maximized;
         // 2. 将设计器看不懂的 Lambda 事件绑定写在这里！安全且完全不影响预览

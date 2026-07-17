@@ -123,31 +123,31 @@ partial class RecipeForm
         // 
         this.colCode.DataPropertyName = "RecipeCode";
         this.colCode.HeaderText = "配方编码";
-        this.colCode.Width = 120;
+        this.colCode.Width = 200;
         // 
         // colName
         // 
         this.colName.DataPropertyName = "RecipeName";
         this.colName.HeaderText = "配方名称";
-        this.colName.Width = 130;
+        this.colName.Width = 250;
         // 
         // colDb
         // 
         this.colDb.DataPropertyName = "DbBlock";
         this.colDb.HeaderText = "DB块";
-        this.colDb.Width = 60;
+        this.colDb.Width = 130;
         // 
         // colStart
         // 
         this.colStart.DataPropertyName = "StartByte";
         this.colStart.HeaderText = "起始";
-        this.colStart.Width = 60;
+        this.colStart.Width = 100;
         // 
         // colStatus
         // 
         this.colStatus.DataPropertyName = "Status";
         this.colStatus.HeaderText = "状态";
-        this.colStatus.Width = 60;
+        this.colStatus.Width = 100;
         // 
         // grpMain
         // 
@@ -178,7 +178,7 @@ partial class RecipeForm
         this.grpMain.Size = new System.Drawing.Size(877, 220);
         this.grpMain.TabIndex = 0;
         this.grpMain.TabStop = false;
-        this.grpMain.Text = "配方信息";
+        this.grpMain.Text = "实验配方信息";
         // 
         // btnExport
         // 
@@ -358,7 +358,7 @@ partial class RecipeForm
         this.lblProductType.Name = "lblProductType";
         this.lblProductType.Size = new System.Drawing.Size(70, 25);
         this.lblProductType.TabIndex = 3;
-        this.lblProductType.Text = "产品类型:";
+        this.lblProductType.Text = "实验液体:";
         // 
         // txtRecipeName
         // 
@@ -417,7 +417,7 @@ partial class RecipeForm
         this.grpItems.Size = new System.Drawing.Size(877, 500);
         this.grpItems.TabIndex = 1;
         this.grpItems.TabStop = false;
-        this.grpItems.Text = "配方明细";
+        this.grpItems.Text = "实验配方参数";
         // 
         // panelItemBtns
         // 
@@ -502,31 +502,31 @@ partial class RecipeForm
         // 
         this.colItemName.DataPropertyName = "ItemName";
         this.colItemName.HeaderText = "参数名称";
-        this.colItemName.Width = 150;
+        this.colItemName.Width = 200;
         // 
         // colItemCode
         // 
         this.colItemCode.DataPropertyName = "ItemCode";
         this.colItemCode.HeaderText = "编码";
-        this.colItemCode.Width = 120;
+        this.colItemCode.Width = 200;
         // 
         // colItemType
         // 
         this.colItemType.DataPropertyName = "DataType";
         this.colItemType.HeaderText = "类型";
-        this.colItemType.Width = 80;
+        this.colItemType.Width = 150;
         // 
         // colItemOffset
         // 
         this.colItemOffset.DataPropertyName = "Offset";
         this.colItemOffset.HeaderText = "偏移";
-        this.colItemOffset.Width = 70;
+        this.colItemOffset.Width = 100;
         // 
         // colItemValue
         // 
         this.colItemValue.DataPropertyName = "Value";
         this.colItemValue.HeaderText = "值";
-        this.colItemValue.Width = 120;
+        this.colItemValue.Width = 150;
         // 
         // colItemUnit
         // 
@@ -543,7 +543,7 @@ partial class RecipeForm
         this.Controls.Add(this.splitContainer1);
         this.Name = "RecipeForm";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.Text = "配方管理";
+        this.Text = "加热液滴碰撞实验配方管理";
         this.Load += new System.EventHandler(this.RecipeForm_Load);
         this.splitContainer1.Panel1.ResumeLayout(false);
         this.splitContainer1.Panel2.ResumeLayout(false);

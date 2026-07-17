@@ -57,8 +57,8 @@ public static class AppConfig
     public static int DashboardRefreshMs =>
         int.TryParse(_config["Dashboard:RefreshIntervalMs"], out var d) ? d : 2000;
 
-    public static int ProductionTarget =>
-        int.TryParse(_config["Dashboard:ProductionTarget"], out var p) ? p : 10000;
+    public static int LaserPowerMax =>
+        int.TryParse(_config["Dashboard:LaserPowerMax"], out var p) ? p : 1000;
 
     /// <summary>保存修改后的连接串/PLC 参数到 appsettings.json</summary>
     public static void Save(Dictionary<string, string> updates)

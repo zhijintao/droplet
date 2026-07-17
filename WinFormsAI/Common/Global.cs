@@ -24,7 +24,7 @@ public static class Global
     public static DateTime AppStartTime { get; } = DateTime.Now;
 
     /// <summary>应用程序标题</summary>
-    public const string AppTitle = "WinFormsAI 工业上位机";
+    public const string AppTitle = "激光加热液滴撞击实验系统";
 
     /// <summary>当前显示的主窗体引用</summary>
     public static Form MainFormInstance { get; set; }

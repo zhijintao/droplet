@@ -1,5 +1,5 @@
 -- ============================================================
---  WinFormsAI 工业上位机 MySQL 8.0 初始化脚本
+--  WinFormsAI 激光加热液滴撞击实验系统 MySQL 8.0 初始化脚本
 --  - 包含：角色 / 权限 / 用户 / 日志 / 配方 / 实时数据 / 历史数据 / 报警 / 产量
 --  - 默认管理员：admin / 123456（PBKDF2-SHA256 10000 轮哈希）
 --  - 字符集：utf8mb4
@@ -242,20 +242,22 @@ CREATE TABLE IF NOT EXISTS `alarm_record` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='报警记录表';
 
 -- ------------------------------------------------------------
--- 14. 产量统计表 production_daily
+-- 14. 实验数据记录表 experiment_data
 -- ------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `production_daily` (
+CREATE TABLE IF NOT EXISTS `experiment_data` (
   `id`               INT NOT NULL AUTO_INCREMENT,
   `record_date`      DATETIME NOT NULL,
-  `line_code`        VARCHAR(50) NULL,
-  `plan_count`       INT NOT NULL DEFAULT 0,
-  `actual_count`     INT NOT NULL DEFAULT 0,
-  `qualified_count`  INT NOT NULL DEFAULT 0,
-  `defect_count`     INT NOT NULL DEFAULT 0,
+  `experiment_name`  VARCHAR(100) NULL COMMENT '实验名称',
+  `laser_power`      FLOAT NULL COMMENT '激光功率(W)',
+  `spray_flow`       FLOAT NULL COMMENT '喷射流量(L/min)',
+  `temperature`      FLOAT NULL COMMENT '温度(℃)',
+  `pressure`         FLOAT NULL COMMENT '压力(MPa)',
+  `flow_rate`        FLOAT NULL COMMENT '流量(L/min)',
+  `liquid_level`     FLOAT NULL COMMENT '液位(%)',
   `update_time`      DATETIME NOT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_record_date` (`record_date`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='产量统计表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='实验数据记录表';
 
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -299,8 +301,6 @@ INSERT INTO `sys_role_permission` (`role_id`, `permission_id`) VALUES
 (3, 1), (3, 2), (3, 3), (3, 8), (3, 13);
 
 -- 4. 默认管理员 admin 123456
---    密码使用 PBKDF2-SHA256 哈希，盐为 16 字节 Base64 编码
---    若哈希不匹配，请让程序启动时通过 DbInitializer 自动重建密码
 INSERT INTO `sys_user`
   (`id`, `user_name`, `password`, `salt`, `real_name`, `role_id`, `phone`, `email`,
    `status`, `last_login_time`, `last_login_ip`, `create_time`, `update_time`, `remark`)
@@ -311,24 +311,32 @@ VALUES
    '系统管理员', 1, '13800138000', 'admin@winforms.ai',
    1, NULL, NULL, NOW(), NULL, '默认管理员账号，首次登录后请立即修改密码');
 
--- 5. 报警定义（示例）
+-- 5. 液滴实验报警定义（示例）
 INSERT INTO `alarm_definition` (`alarm_code`, `alarm_desc`, `tag_code`, `address`, `level`, `status`) VALUES
-('ALM_TEMP_HIGH',  '温度超上限',    'temperature', 'M10.0', 3, 1),
-('ALM_PRESS_HIGH', '压力超上限',    'pressure',    'M10.1', 3, 1),
-('ALM_SPEED_LOW',  '速度低于下限',  'speed',       'M10.2', 2, 1),
-('ALM_ESTOP',      '急停按下',      NULL,          'M10.3', 3, 1);
+('ALM_TEMP_HIGH',     '温度超上限',     'temperature', 'M10.0', 3, 1),
+('ALM_TEMP_LOW',      '温度低于下限',   'temperature', 'M10.1', 2, 1),
+('ALM_PRESS_HIGH',    '压力超上限',     'pressure',    'M10.2', 3, 1),
+('ALM_FLOW_HIGH',     '流量超上限',     'flow',        'M10.3', 2, 1),
+('ALM_LEVEL_HIGH',    '液位超上限',     'level',       'M10.4', 3, 1),
+('ALM_LEVEL_LOW',     '液位低于下限',   'level',       'M10.5', 2, 1),
+('ALM_HEATING_ERROR', '加热模块异常',   NULL,          'M10.6', 3, 1),
+('ALM_ESTOP',         '急停按下',       NULL,          'M10.7', 3, 1);
 
--- 6. 实时数据点（示例）
+-- 6. 液滴实验实时数据点（示例）
 INSERT INTO `realtime_data` (`tag_code`, `tag_name`, `address`, `data_type`, `value`, `unit`, `update_time`) VALUES
-('temperature', '炉温',  'DB1.DBD0',  'Float',  '25.0',  '℃',  NOW()),
-('pressure',    '压力',  'DB1.DBD4',  'Float',  '0.0',   'MPa', NOW()),
-('speed',       '主轴转速','DB1.DBW8', 'Int16',  '0',     'rpm', NOW()),
-('count',       '产量计数','DB1.DBD10','Int32',  '0',     '个',  NOW()),
-('status',      '设备状态','M0.0',     'Bool',   'False', '',    NOW());
+('temperature', '温度',    'DB1.DBD0',  'Float',  '25.0',  '℃',     NOW()),
+('pressure',    '压力',    'DB1.DBD4',  'Float',  '0.0',   'MPa',   NOW()),
+('flow',        '流量',    'DB1.DBD8',  'Float',  '0.0',   'L/min', NOW()),
+('level',       '液位',    'DB1.DBD12', 'Float',  '0.0',   '%',     NOW()),
+('laser_power', '激光功率','DB1.DBD16', 'Float',  '0.0',   'W',     NOW()),
+('spray_flow',  '喷射流量','DB1.DBD20', 'Float',  '0.0',   'L/min', NOW()),
+('heating',     '加热状态','M10.0',     'Bool',   'False', '',      NOW()),
+('spray',       '喷射状态','M10.1',     'Bool',   'False', '',      NOW()),
+('sync',        '同步触发','M10.2',     'Bool',   'False', '',      NOW());
 
--- 7. 产量统计（今日）
-INSERT INTO `production_daily` (`record_date`, `line_code`, `plan_count`, `actual_count`, `qualified_count`, `defect_count`, `update_time`)
-VALUES (CURDATE(), 'LINE01', 10000, 0, 0, 0, NOW());
+-- 7. 实验数据（今日）
+INSERT INTO `experiment_data` (`record_date`, `experiment_name`, `laser_power`, `spray_flow`, `temperature`, `pressure`, `flow_rate`, `liquid_level`, `update_time`)
+VALUES (CURDATE(), '液滴实验-001', 0, 0, 25.0, 0.0, 0.0, 0.0, NOW());
 
 -- ============================================================
 --  重要提示

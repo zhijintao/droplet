@@ -5881,11 +5881,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "e:\\CODE\\WinFormsAI\\WinFormsAI\\WinFormsAI.csproj",
+      "projectUniqueName": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\WinFormsAI.csproj",
       "projectName": "WinFormsAI",
-      "projectPath": "e:\\CODE\\WinFormsAI\\WinFormsAI\\WinFormsAI.csproj",
+      "projectPath": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\WinFormsAI.csproj",
       "packagesPath": "C:\\Users\\ZJT\\.nuget\\packages\\",
-      "outputPath": "e:\\CODE\\WinFormsAI\\WinFormsAI\\obj\\",
+      "outputPath": "E:\\CODE\\WinFormsAI_droplet1\\WinFormsAI\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "D:\\DevExpress 26.1\\Components\\Offline Packages",

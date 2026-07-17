@@ -49,7 +49,7 @@ public partial class SettingsForm : Form
 
         // 大屏设置
         numDashMs.Value = AppConfig.DashboardRefreshMs;
-        numTarget.Value = AppConfig.ProductionTarget;
+        numTarget.Value = AppConfig.LaserPowerMax;
     }
 
     private void btnTogglePwd_Click(object sender, EventArgs e)
@@ -134,7 +134,7 @@ public partial class SettingsForm : Form
             ["Plc:RetryCount"] = numRetry.Value.ToString(),
             ["Plc:AutoReconnect"] = chkAutoReconnect.Checked.ToString().ToLower(),
             ["Dashboard:RefreshIntervalMs"] = numDashMs.Value.ToString(),
-            ["Dashboard:ProductionTarget"] = numTarget.Value.ToString()
+            ["Dashboard:LaserPowerMax"] = numTarget.Value.ToString()
         };
         try
         {

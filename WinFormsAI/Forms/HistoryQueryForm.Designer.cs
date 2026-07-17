@@ -140,13 +140,13 @@ partial class HistoryQueryForm
         //
         this.colTagCode.HeaderText = "点位编码";
         this.colTagCode.DataPropertyName = "TagCode";
-        this.colTagCode.Width = 150;
+        this.colTagCode.Width = 200;
         //
         // colTagName
         //
         this.colTagName.HeaderText = "点位名称";
         this.colTagName.DataPropertyName = "TagName";
-        this.colTagName.Width = 100;
+        this.colTagName.Width = 150;
         //
         // colValue
         //
@@ -158,13 +158,13 @@ partial class HistoryQueryForm
         //
         this.colUnit.HeaderText = "单位";
         this.colUnit.DataPropertyName = "Unit";
-        this.colUnit.Width = 100;
+        this.colUnit.Width = 130;
         //
         // colTime
         //
         this.colTime.HeaderText = "采集时间";
         this.colTime.DataPropertyName = "RecordTime";
-        this.colTime.Width = 220;
+        this.colTime.Width = 250;
         //
         // panelBottom
         //
@@ -240,7 +240,7 @@ partial class HistoryQueryForm
         this.Controls.Add(this.panelBottom);
         this.Name = "HistoryQueryForm";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.Text = "历史查询";
+        this.Text = "液滴实验历史数据查询";
         this.Load += new System.EventHandler(this.HistoryQueryForm_Load);
         this.panelTop.ResumeLayout(false);
         this.panelTop.PerformLayout();

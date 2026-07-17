@@ -42,6 +42,7 @@ partial class MainForm
         tslTime = new ToolStripStatusLabel();
         splitMain = new SplitContainer();
         navPanel = new Panel();
+        pictureBox1 = new PictureBox();
         btnSettings = new Button();
         btnUser = new Button();
         btnAlarm = new Button();
@@ -50,10 +51,11 @@ partial class MainForm
         btnRealtime = new Button();
         btnDashboard = new Button();
         navTitle = new Label();
-        navLogo = new Panel();
         contentPanel = new Panel();
         lblPlcLed = new Panel();
         tmrClock = new System.Windows.Forms.Timer(components);
+        panel1 = new Panel();
+        panel2 = new Panel();
         menuStrip1.SuspendLayout();
         statusStrip1.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)splitMain).BeginInit();
@@ -61,7 +63,10 @@ partial class MainForm
         splitMain.Panel2.SuspendLayout();
         splitMain.SuspendLayout();
         navPanel.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
         contentPanel.SuspendLayout();
+        panel1.SuspendLayout();
+        panel2.SuspendLayout();
         SuspendLayout();
         // 
         // menuStrip1
@@ -266,20 +271,24 @@ partial class MainForm
         // navPanel
         // 
         navPanel.BackColor = Color.FromArgb(15, 25, 45);
-        navPanel.Controls.Add(btnSettings);
-        navPanel.Controls.Add(btnUser);
-        navPanel.Controls.Add(btnAlarm);
-        navPanel.Controls.Add(btnRecipe);
-        navPanel.Controls.Add(btnHistory);
-        navPanel.Controls.Add(btnRealtime);
-        navPanel.Controls.Add(btnDashboard);
-        navPanel.Controls.Add(navTitle);
-        navPanel.Controls.Add(navLogo);
+        navPanel.Controls.Add(panel2);
+        navPanel.Controls.Add(panel1);
         navPanel.Dock = DockStyle.Fill;
         navPanel.Location = new Point(0, 0);
         navPanel.Name = "navPanel";
         navPanel.Size = new Size(231, 1020);
         navPanel.TabIndex = 0;
+        // 
+        // pictureBox1
+        // 
+        pictureBox1.BackColor = Color.White;
+        pictureBox1.Image = Properties.Resources.杭电标志;
+        pictureBox1.Location = new Point(61, 61);
+        pictureBox1.Name = "pictureBox1";
+        pictureBox1.Size = new Size(162, 129);
+        pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+        pictureBox1.TabIndex = 4;
+        pictureBox1.TabStop = false;
         // 
         // btnSettings
         // 
@@ -289,11 +298,11 @@ partial class MainForm
         btnSettings.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 100, 160);
         btnSettings.FlatAppearance.MouseOverBackColor = Color.FromArgb(35, 55, 95);
         btnSettings.FlatStyle = FlatStyle.Flat;
-        btnSettings.Font = new Font("微软雅黑", 11.5F);
+        btnSettings.Font = new Font("微软雅黑", 15.000001F);
         btnSettings.ForeColor = Color.LightGray;
-        btnSettings.Location = new Point(10, 493);
+        btnSettings.Location = new Point(72, 649);
         btnSettings.Name = "btnSettings";
-        btnSettings.Size = new Size(200, 52);
+        btnSettings.Size = new Size(232, 100);
         btnSettings.TabIndex = 8;
         btnSettings.Tag = "perm:menu_settings";
         btnSettings.Text = "    系统设置";
@@ -311,11 +320,11 @@ partial class MainForm
         btnUser.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 100, 160);
         btnUser.FlatAppearance.MouseOverBackColor = Color.FromArgb(35, 55, 95);
         btnUser.FlatStyle = FlatStyle.Flat;
-        btnUser.Font = new Font("微软雅黑", 11.5F);
+        btnUser.Font = new Font("微软雅黑", 15.000001F);
         btnUser.ForeColor = Color.LightGray;
-        btnUser.Location = new Point(10, 435);
+        btnUser.Location = new Point(75, 544);
         btnUser.Name = "btnUser";
-        btnUser.Size = new Size(200, 52);
+        btnUser.Size = new Size(232, 100);
         btnUser.TabIndex = 7;
         btnUser.Tag = "perm:menu_user";
         btnUser.Text = "    用户管理";
@@ -333,11 +342,11 @@ partial class MainForm
         btnAlarm.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 100, 160);
         btnAlarm.FlatAppearance.MouseOverBackColor = Color.FromArgb(35, 55, 95);
         btnAlarm.FlatStyle = FlatStyle.Flat;
-        btnAlarm.Font = new Font("微软雅黑", 11.5F);
+        btnAlarm.Font = new Font("微软雅黑", 15.000001F);
         btnAlarm.ForeColor = Color.LightGray;
-        btnAlarm.Location = new Point(10, 377);
+        btnAlarm.Location = new Point(75, 438);
         btnAlarm.Name = "btnAlarm";
-        btnAlarm.Size = new Size(200, 52);
+        btnAlarm.Size = new Size(232, 100);
         btnAlarm.TabIndex = 6;
         btnAlarm.Tag = "perm:menu_alarm";
         btnAlarm.Text = "    报警管理";
@@ -355,11 +364,11 @@ partial class MainForm
         btnRecipe.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 100, 160);
         btnRecipe.FlatAppearance.MouseOverBackColor = Color.FromArgb(35, 55, 95);
         btnRecipe.FlatStyle = FlatStyle.Flat;
-        btnRecipe.Font = new Font("微软雅黑", 11.5F);
+        btnRecipe.Font = new Font("微软雅黑", 15.000001F);
         btnRecipe.ForeColor = Color.LightGray;
-        btnRecipe.Location = new Point(10, 319);
+        btnRecipe.Location = new Point(75, 318);
         btnRecipe.Name = "btnRecipe";
-        btnRecipe.Size = new Size(200, 52);
+        btnRecipe.Size = new Size(232, 100);
         btnRecipe.TabIndex = 5;
         btnRecipe.Tag = "perm:menu_recipe";
         btnRecipe.Text = "    配方管理";
@@ -377,11 +386,11 @@ partial class MainForm
         btnHistory.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 100, 160);
         btnHistory.FlatAppearance.MouseOverBackColor = Color.FromArgb(35, 55, 95);
         btnHistory.FlatStyle = FlatStyle.Flat;
-        btnHistory.Font = new Font("微软雅黑", 11.5F);
+        btnHistory.Font = new Font("微软雅黑", 15.000001F);
         btnHistory.ForeColor = Color.LightGray;
-        btnHistory.Location = new Point(10, 261);
+        btnHistory.Location = new Point(72, 130);
         btnHistory.Name = "btnHistory";
-        btnHistory.Size = new Size(200, 52);
+        btnHistory.Size = new Size(232, 100);
         btnHistory.TabIndex = 4;
         btnHistory.Tag = "perm:menu_history";
         btnHistory.Text = "    历史查询";
@@ -399,11 +408,11 @@ partial class MainForm
         btnRealtime.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 100, 160);
         btnRealtime.FlatAppearance.MouseOverBackColor = Color.FromArgb(35, 55, 95);
         btnRealtime.FlatStyle = FlatStyle.Flat;
-        btnRealtime.Font = new Font("微软雅黑", 11.5F);
+        btnRealtime.Font = new Font("微软雅黑", 15.000001F);
         btnRealtime.ForeColor = Color.LightGray;
-        btnRealtime.Location = new Point(10, 203);
+        btnRealtime.Location = new Point(75, 212);
         btnRealtime.Name = "btnRealtime";
-        btnRealtime.Size = new Size(200, 52);
+        btnRealtime.Size = new Size(232, 100);
         btnRealtime.TabIndex = 3;
         btnRealtime.Tag = "perm:menu_realtime";
         btnRealtime.Text = "    实时趋势";
@@ -421,11 +430,11 @@ partial class MainForm
         btnDashboard.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 100, 160);
         btnDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(35, 55, 95);
         btnDashboard.FlatStyle = FlatStyle.Flat;
-        btnDashboard.Font = new Font("微软雅黑", 11.5F);
+        btnDashboard.Font = new Font("微软雅黑", 15.000001F);
         btnDashboard.ForeColor = Color.LightGray;
-        btnDashboard.Location = new Point(10, 145);
+        btnDashboard.Location = new Point(75, 33);
         btnDashboard.Name = "btnDashboard";
-        btnDashboard.Size = new Size(200, 52);
+        btnDashboard.Size = new Size(232, 100);
         btnDashboard.TabIndex = 2;
         btnDashboard.Tag = "perm:menu_dashboard";
         btnDashboard.Text = "    大屏看板";
@@ -439,26 +448,19 @@ partial class MainForm
         // 
         navTitle.Font = new Font("微软雅黑", 14F, FontStyle.Bold);
         navTitle.ForeColor = Color.LightSkyBlue;
-        navTitle.Location = new Point(10, 100);
+        navTitle.Location = new Point(43, 246);
         navTitle.Name = "navTitle";
         navTitle.Size = new Size(200, 40);
         navTitle.TabIndex = 1;
         navTitle.Text = "工业上位机";
         navTitle.TextAlign = ContentAlignment.MiddleCenter;
         // 
-        // navLogo
-        // 
-        navLogo.BackColor = Color.FromArgb(50, 100, 180);
-        navLogo.Location = new Point(65, 35);
-        navLogo.Name = "navLogo";
-        navLogo.Size = new Size(90, 60);
-        navLogo.TabIndex = 0;
-        // 
         // contentPanel
         // 
         contentPanel.BackColor = Color.FromArgb(30, 35, 50);
         contentPanel.Controls.Add(lblPlcLed);
         contentPanel.Dock = DockStyle.Fill;
+        contentPanel.Font = new Font("微软雅黑", 15.000001F);
         contentPanel.Location = new Point(0, 0);
         contentPanel.Name = "contentPanel";
         contentPanel.Size = new Size(1793, 1020);
@@ -477,6 +479,31 @@ partial class MainForm
         // 
         tmrClock.Interval = 1000;
         tmrClock.Tick += tmrClock_Tick;
+        // 
+        // panel1
+        // 
+        panel1.Controls.Add(pictureBox1);
+        panel1.Controls.Add(navTitle);
+        panel1.Dock = DockStyle.Top;
+        panel1.Location = new Point(0, 0);
+        panel1.Name = "panel1";
+        panel1.Size = new Size(231, 327);
+        panel1.TabIndex = 9;
+        // 
+        // panel2
+        // 
+        panel2.Controls.Add(btnDashboard);
+        panel2.Controls.Add(btnSettings);
+        panel2.Controls.Add(btnRealtime);
+        panel2.Controls.Add(btnUser);
+        panel2.Controls.Add(btnHistory);
+        panel2.Controls.Add(btnRecipe);
+        panel2.Controls.Add(btnAlarm);
+        panel2.Dock = DockStyle.Fill;
+        panel2.Location = new Point(0, 327);
+        panel2.Name = "panel2";
+        panel2.Size = new Size(231, 693);
+        panel2.TabIndex = 9;
         // 
         // MainForm
         // 
@@ -502,7 +529,10 @@ partial class MainForm
         ((System.ComponentModel.ISupportInitialize)splitMain).EndInit();
         splitMain.ResumeLayout(false);
         navPanel.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
         contentPanel.ResumeLayout(false);
+        panel1.ResumeLayout(false);
+        panel2.ResumeLayout(false);
         ResumeLayout(false);
         PerformLayout();
     }
@@ -541,8 +571,10 @@ partial class MainForm
     private System.Windows.Forms.Button btnUser;
     private System.Windows.Forms.Button btnSettings;
     private System.Windows.Forms.Label navTitle;
-    private System.Windows.Forms.Panel navLogo;
     private System.Windows.Forms.Panel contentPanel;
     private System.Windows.Forms.Panel lblPlcLed;
     private System.Windows.Forms.Timer tmrClock;
+    private PictureBox pictureBox1;
+    private Panel panel2;
+    private Panel panel1;
 }

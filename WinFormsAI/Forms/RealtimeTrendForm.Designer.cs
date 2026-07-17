@@ -28,8 +28,13 @@ partial class RealtimeTrendForm
         LiveChartsCore.Drawing.Padding padding5 = new LiveChartsCore.Drawing.Padding();
         LiveChartsCore.SkiaSharpView.SKCharts.SKDefaultTooltip skDefaultTooltip3 = new LiveChartsCore.SkiaSharpView.SKCharts.SKDefaultTooltip();
         LiveChartsCore.Drawing.Padding padding6 = new LiveChartsCore.Drawing.Padding();
+        LiveChartsCore.SkiaSharpView.SKCharts.SKDefaultLegend skDefaultLegend4 = new LiveChartsCore.SkiaSharpView.SKCharts.SKDefaultLegend();
+        LiveChartsCore.Drawing.Padding padding7 = new LiveChartsCore.Drawing.Padding();
+        LiveChartsCore.SkiaSharpView.SKCharts.SKDefaultTooltip skDefaultTooltip4 = new LiveChartsCore.SkiaSharpView.SKCharts.SKDefaultTooltip();
+        LiveChartsCore.Drawing.Padding padding8 = new LiveChartsCore.Drawing.Padding();
         panelTop = new Panel();
-        btnSpeed = new Button();
+        btnLevel = new Button();
+        btnFlow = new Button();
         btnPress = new Button();
         btnTemp = new Button();
         lblTitle = new Label();
@@ -38,13 +43,16 @@ partial class RealtimeTrendForm
         lblT2 = new Label();
         lblPress = new Label();
         lblT3 = new Label();
-        lblSpeed = new Label();
+        lblFlow = new Label();
+        lblT4 = new Label();
+        lblLevel = new Label();
         lblInterval = new Label();
         cmbInterval = new ComboBox();
         btnPause = new Button();
         chartTemp = new LiveChartsCore.SkiaSharpView.WinForms.CartesianChart();
         chartPress = new LiveChartsCore.SkiaSharpView.WinForms.CartesianChart();
-        chartSpeed = new LiveChartsCore.SkiaSharpView.WinForms.CartesianChart();
+        chartFlow = new LiveChartsCore.SkiaSharpView.WinForms.CartesianChart();
+        chartLevel = new LiveChartsCore.SkiaSharpView.WinForms.CartesianChart();
         tmrRefresh = new System.Windows.Forms.Timer(components);
         panelTop.SuspendLayout();
         SuspendLayout();
@@ -52,7 +60,8 @@ partial class RealtimeTrendForm
         // panelTop
         // 
         panelTop.BackColor = Color.FromArgb(45, 60, 90);
-        panelTop.Controls.Add(btnSpeed);
+        panelTop.Controls.Add(btnLevel);
+        panelTop.Controls.Add(btnFlow);
         panelTop.Controls.Add(btnPress);
         panelTop.Controls.Add(btnTemp);
         panelTop.Controls.Add(lblTitle);
@@ -61,7 +70,9 @@ partial class RealtimeTrendForm
         panelTop.Controls.Add(lblT2);
         panelTop.Controls.Add(lblPress);
         panelTop.Controls.Add(lblT3);
-        panelTop.Controls.Add(lblSpeed);
+        panelTop.Controls.Add(lblFlow);
+        panelTop.Controls.Add(lblT4);
+        panelTop.Controls.Add(lblLevel);
         panelTop.Controls.Add(lblInterval);
         panelTop.Controls.Add(cmbInterval);
         panelTop.Controls.Add(btnPause);
@@ -72,19 +83,33 @@ partial class RealtimeTrendForm
         panelTop.Size = new Size(1857, 115);
         panelTop.TabIndex = 0;
         // 
-        // btnSpeed
+        // btnLevel
         // 
-        btnSpeed.FlatStyle = FlatStyle.Flat;
-        btnSpeed.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
-        btnSpeed.ForeColor = Color.LimeGreen;
-        btnSpeed.Location = new Point(1021, 58);
-        btnSpeed.Margin = new Padding(6, 5, 6, 5);
-        btnSpeed.Name = "btnSpeed";
-        btnSpeed.Size = new Size(149, 49);
-        btnSpeed.TabIndex = 14;
-        btnSpeed.Text = "转速";
-        btnSpeed.UseVisualStyleBackColor = true;
-        btnSpeed.Click += btnSpeed_Click;
+        btnLevel.FlatStyle = FlatStyle.Flat;
+        btnLevel.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+        btnLevel.ForeColor = Color.Magenta;
+        btnLevel.Location = new Point(1188, 58);
+        btnLevel.Margin = new Padding(6, 5, 6, 5);
+        btnLevel.Name = "btnLevel";
+        btnLevel.Size = new Size(149, 49);
+        btnLevel.TabIndex = 15;
+        btnLevel.Text = "液位";
+        btnLevel.UseVisualStyleBackColor = true;
+        btnLevel.Click += btnLevel_Click;
+        // 
+        // btnFlow
+        // 
+        btnFlow.FlatStyle = FlatStyle.Flat;
+        btnFlow.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+        btnFlow.ForeColor = Color.LimeGreen;
+        btnFlow.Location = new Point(1021, 58);
+        btnFlow.Margin = new Padding(6, 5, 6, 5);
+        btnFlow.Name = "btnFlow";
+        btnFlow.Size = new Size(149, 49);
+        btnFlow.TabIndex = 14;
+        btnFlow.Text = "流量";
+        btnFlow.UseVisualStyleBackColor = true;
+        btnFlow.Click += btnFlow_Click;
         // 
         // btnPress
         // 
@@ -184,19 +209,43 @@ partial class RealtimeTrendForm
         lblT3.Name = "lblT3";
         lblT3.Size = new Size(59, 28);
         lblT3.TabIndex = 20;
-        lblT3.Text = "转速:";
+        lblT3.Text = "流量:";
         // 
-        // lblSpeed
+        // lblFlow
         // 
-        lblSpeed.AutoSize = true;
-        lblSpeed.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
-        lblSpeed.ForeColor = Color.LimeGreen;
-        lblSpeed.Location = new Point(808, 23);
-        lblSpeed.Margin = new Padding(6, 0, 6, 0);
-        lblSpeed.Name = "lblSpeed";
-        lblSpeed.Size = new Size(25, 28);
-        lblSpeed.TabIndex = 21;
-        lblSpeed.Text = "0";
+        lblFlow.AutoSize = true;
+        lblFlow.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+        lblFlow.ForeColor = Color.LimeGreen;
+        lblFlow.Location = new Point(808, 23);
+        lblFlow.Margin = new Padding(6, 0, 6, 0);
+        lblFlow.Name = "lblFlow";
+        lblFlow.Size = new Size(57, 28);
+        lblFlow.TabIndex = 21;
+        lblFlow.Text = "0.00";
+        // 
+        // lblT4
+        // 
+        lblT4.AutoSize = true;
+        lblT4.Font = new Font("微软雅黑", 9F);
+        lblT4.ForeColor = Color.Magenta;
+        lblT4.Location = new Point(920, 23);
+        lblT4.Margin = new Padding(6, 0, 6, 0);
+        lblT4.Name = "lblT4";
+        lblT4.Size = new Size(59, 28);
+        lblT4.TabIndex = 22;
+        lblT4.Text = "液位:";
+        // 
+        // lblLevel
+        // 
+        lblLevel.AutoSize = true;
+        lblLevel.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+        lblLevel.ForeColor = Color.Magenta;
+        lblLevel.Location = new Point(1004, 23);
+        lblLevel.Margin = new Padding(6, 0, 6, 0);
+        lblLevel.Name = "lblLevel";
+        lblLevel.Size = new Size(57, 28);
+        lblLevel.TabIndex = 23;
+        lblLevel.Text = "0.00";
         // 
         // lblInterval
         // 
@@ -319,12 +368,12 @@ partial class RealtimeTrendForm
         chartPress.UpdaterThrottler = TimeSpan.Parse("00:00:00.0500000");
         chartPress.Visible = false;
         // 
-        // chartSpeed
+        // chartFlow
         // 
-        chartSpeed.AccessibleRole = AccessibleRole.Clock;
-        chartSpeed.AutoUpdateEnabled = true;
-        chartSpeed.ChartTheme = null;
-        chartSpeed.Dock = DockStyle.Fill;
+        chartFlow.AccessibleRole = AccessibleRole.Clock;
+        chartFlow.AutoUpdateEnabled = true;
+        chartFlow.ChartTheme = null;
+        chartFlow.Dock = DockStyle.Fill;
         skDefaultLegend3.AnimationsSpeed = TimeSpan.Parse("00:00:00.1500000");
         skDefaultLegend3.Content = null;
         skDefaultLegend3.IsValid = true;
@@ -338,13 +387,13 @@ partial class RealtimeTrendForm
         skDefaultLegend3.RotateTransform = 0F;
         skDefaultLegend3.X = 0F;
         skDefaultLegend3.Y = 0F;
-        chartSpeed.Legend = skDefaultLegend3;
-        chartSpeed.Location = new Point(0, 115);
-        chartSpeed.Margin = new Padding(6, 5, 6, 5);
-        chartSpeed.MatchAxesScreenDataRatio = false;
-        chartSpeed.Name = "chartSpeed";
-        chartSpeed.Size = new Size(1857, 923);
-        chartSpeed.TabIndex = 3;
+        chartFlow.Legend = skDefaultLegend3;
+        chartFlow.Location = new Point(0, 115);
+        chartFlow.Margin = new Padding(6, 5, 6, 5);
+        chartFlow.MatchAxesScreenDataRatio = false;
+        chartFlow.Name = "chartFlow";
+        chartFlow.Size = new Size(1857, 923);
+        chartFlow.TabIndex = 3;
         skDefaultTooltip3.AnimationsSpeed = TimeSpan.Parse("00:00:00.1500000");
         skDefaultTooltip3.Content = null;
         skDefaultTooltip3.IsValid = true;
@@ -359,10 +408,54 @@ partial class RealtimeTrendForm
         skDefaultTooltip3.Wedge = 10;
         skDefaultTooltip3.X = 0F;
         skDefaultTooltip3.Y = 0F;
-        chartSpeed.Tooltip = skDefaultTooltip3;
-        chartSpeed.TooltipFindingStrategy = LiveChartsCore.Measure.TooltipFindingStrategy.Automatic;
-        chartSpeed.UpdaterThrottler = TimeSpan.Parse("00:00:00.0500000");
-        chartSpeed.Visible = false;
+        chartFlow.Tooltip = skDefaultTooltip3;
+        chartFlow.TooltipFindingStrategy = LiveChartsCore.Measure.TooltipFindingStrategy.Automatic;
+        chartFlow.UpdaterThrottler = TimeSpan.Parse("00:00:00.0500000");
+        chartFlow.Visible = false;
+        // 
+        // chartLevel
+        // 
+        chartLevel.AutoUpdateEnabled = true;
+        chartLevel.ChartTheme = null;
+        chartLevel.Dock = DockStyle.Fill;
+        skDefaultLegend4.AnimationsSpeed = TimeSpan.Parse("00:00:00.1500000");
+        skDefaultLegend4.Content = null;
+        skDefaultLegend4.IsValid = true;
+        skDefaultLegend4.Opacity = 1F;
+        padding7.Bottom = 0F;
+        padding7.Left = 0F;
+        padding7.Right = 0F;
+        padding7.Top = 0F;
+        skDefaultLegend4.Padding = padding7;
+        skDefaultLegend4.RemoveOnCompleted = false;
+        skDefaultLegend4.RotateTransform = 0F;
+        skDefaultLegend4.X = 0F;
+        skDefaultLegend4.Y = 0F;
+        chartLevel.Legend = skDefaultLegend4;
+        chartLevel.Location = new Point(0, 115);
+        chartLevel.Margin = new Padding(6, 5, 6, 5);
+        chartLevel.MatchAxesScreenDataRatio = false;
+        chartLevel.Name = "chartLevel";
+        chartLevel.Size = new Size(1857, 923);
+        chartLevel.TabIndex = 4;
+        skDefaultTooltip4.AnimationsSpeed = TimeSpan.Parse("00:00:00.1500000");
+        skDefaultTooltip4.Content = null;
+        skDefaultTooltip4.IsValid = true;
+        skDefaultTooltip4.Opacity = 1F;
+        padding8.Bottom = 0F;
+        padding8.Left = 0F;
+        padding8.Right = 0F;
+        padding8.Top = 0F;
+        skDefaultTooltip4.Padding = padding8;
+        skDefaultTooltip4.RemoveOnCompleted = false;
+        skDefaultTooltip4.RotateTransform = 0F;
+        skDefaultTooltip4.Wedge = 10;
+        skDefaultTooltip4.X = 0F;
+        skDefaultTooltip4.Y = 0F;
+        chartLevel.Tooltip = skDefaultTooltip4;
+        chartLevel.TooltipFindingStrategy = LiveChartsCore.Measure.TooltipFindingStrategy.Automatic;
+        chartLevel.UpdaterThrottler = TimeSpan.Parse("00:00:00.0500000");
+        chartLevel.Visible = false;
         // 
         // tmrRefresh
         // 
@@ -374,7 +467,8 @@ partial class RealtimeTrendForm
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.White;
         ClientSize = new Size(1857, 1038);
-        Controls.Add(chartSpeed);
+        Controls.Add(chartLevel);
+        Controls.Add(chartFlow);
         Controls.Add(chartPress);
         Controls.Add(chartTemp);
         Controls.Add(panelTop);
@@ -398,15 +492,19 @@ partial class RealtimeTrendForm
     private System.Windows.Forms.Label lblT2;
     private System.Windows.Forms.Label lblPress;
     private System.Windows.Forms.Label lblT3;
-    private System.Windows.Forms.Label lblSpeed;
+    private System.Windows.Forms.Label lblFlow;
+    private System.Windows.Forms.Label lblT4;
+    private System.Windows.Forms.Label lblLevel;
     private System.Windows.Forms.Label lblInterval;
     private System.Windows.Forms.ComboBox cmbInterval;
     private System.Windows.Forms.Button btnPause;
     private System.Windows.Forms.Button btnTemp;
     private System.Windows.Forms.Button btnPress;
-    private System.Windows.Forms.Button btnSpeed;
+    private System.Windows.Forms.Button btnFlow;
+    private System.Windows.Forms.Button btnLevel;
     private LiveChartsCore.SkiaSharpView.WinForms.CartesianChart chartTemp;
     private LiveChartsCore.SkiaSharpView.WinForms.CartesianChart chartPress;
-    private LiveChartsCore.SkiaSharpView.WinForms.CartesianChart chartSpeed;
+    private LiveChartsCore.SkiaSharpView.WinForms.CartesianChart chartFlow;
+    private LiveChartsCore.SkiaSharpView.WinForms.CartesianChart chartLevel;
     private System.Windows.Forms.Timer tmrRefresh;
 }

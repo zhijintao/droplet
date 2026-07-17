@@ -1,0 +1,7 @@
+# 忽略 Visual Studio 临时文件
+.vs/
+*.user
+*.suo
+bin/
+obj/
+debug.log

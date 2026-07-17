@@ -14,6 +14,33 @@ public partial class MainForm : Form
         Text = Global.AppTitle + " v1.0";
         WindowState = FormWindowState.Maximized;
         Global.MainFormInstance = this;
+
+        SetupMenuLayout();
+    }
+
+    private void SetupMenuLayout()
+    {
+        var tableLayoutPanel1 = new TableLayoutPanel();
+        tableLayoutPanel1.ColumnCount = 1;
+        tableLayoutPanel1.RowCount = 7;
+        tableLayoutPanel1.Dock = DockStyle.Fill;
+
+        // 现在可以在这里放心地使用 for 循环了
+        for (int i = 0; i < 7; i++)
+        {
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 14.28F));
+        }
+
+        // 添加按钮
+        Control[] navButtons = { btnDashboard, btnRealtime, btnHistory, btnRecipe, btnAlarm, btnUser, btnSettings };
+        foreach (var btn in navButtons)
+        {
+            btn.Dock = DockStyle.Fill;
+            btn.Margin = new Padding(0);
+            tableLayoutPanel1.Controls.Add(btn);
+        }
+
+        panel2.Controls.Add(tableLayoutPanel1);
     }
 
     private void MainForm_Load(object sender, EventArgs e)

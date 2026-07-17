@@ -120,7 +120,7 @@ partial class AlarmManageForm
         splitMain.Panel2.BackColor = Color.FromArgb(30, 35, 50);
         splitMain.Panel2.Controls.Add(tabRight);
         splitMain.Size = new Size(1503, 822);
-        splitMain.SplitterDistance = 493;
+        splitMain.SplitterDistance = 599;
         splitMain.SplitterWidth = 3;
         splitMain.TabIndex = 0;
         // 
@@ -133,7 +133,7 @@ partial class AlarmManageForm
         grpDef.ForeColor = Color.LightSkyBlue;
         grpDef.Location = new Point(0, 0);
         grpDef.Name = "grpDef";
-        grpDef.Size = new Size(600, 822);
+        grpDef.Size = new Size(599, 822);
         grpDef.TabIndex = 0;
         grpDef.TabStop = false;
         grpDef.Text = "报警定义";
@@ -159,7 +159,7 @@ partial class AlarmManageForm
         panelDefEdit.Dock = DockStyle.Bottom;
         panelDefEdit.Location = new Point(3, 552);
         panelDefEdit.Name = "panelDefEdit";
-        panelDefEdit.Size = new Size(487, 267);
+        panelDefEdit.Size = new Size(593, 267);
         panelDefEdit.TabIndex = 0;
         // 
         // btnDefDel
@@ -168,7 +168,7 @@ partial class AlarmManageForm
         btnDefDel.FlatStyle = FlatStyle.Flat;
         btnDefDel.Font = new Font("微软雅黑", 10.5F);
         btnDefDel.ForeColor = Color.White;
-        btnDefDel.Location = new Point(250, 195);
+        btnDefDel.Location = new Point(357, 219);
         btnDefDel.Name = "btnDefDel";
         btnDefDel.Size = new Size(100, 42);
         btnDefDel.TabIndex = 14;
@@ -182,7 +182,7 @@ partial class AlarmManageForm
         btnDefUpdate.FlatStyle = FlatStyle.Flat;
         btnDefUpdate.Font = new Font("微软雅黑", 10.5F);
         btnDefUpdate.ForeColor = Color.White;
-        btnDefUpdate.Location = new Point(130, 195);
+        btnDefUpdate.Location = new Point(220, 216);
         btnDefUpdate.Name = "btnDefUpdate";
         btnDefUpdate.Size = new Size(100, 42);
         btnDefUpdate.TabIndex = 13;
@@ -196,7 +196,7 @@ partial class AlarmManageForm
         btnDefAdd.FlatStyle = FlatStyle.Flat;
         btnDefAdd.Font = new Font("微软雅黑", 10.5F);
         btnDefAdd.ForeColor = Color.White;
-        btnDefAdd.Location = new Point(15, 195);
+        btnDefAdd.Location = new Point(90, 216);
         btnDefAdd.Name = "btnDefAdd";
         btnDefAdd.Size = new Size(100, 42);
         btnDefAdd.TabIndex = 12;
@@ -211,7 +211,7 @@ partial class AlarmManageForm
         cmbDefStatus.Font = new Font("微软雅黑", 10.5F);
         cmbDefStatus.ForeColor = Color.White;
         cmbDefStatus.Items.AddRange(new object[] { "禁用", "启用" });
-        cmbDefStatus.Location = new Point(260, 145);
+        cmbDefStatus.Location = new Point(381, 144);
         cmbDefStatus.Name = "cmbDefStatus";
         cmbDefStatus.Size = new Size(105, 39);
         cmbDefStatus.TabIndex = 11;
@@ -221,7 +221,7 @@ partial class AlarmManageForm
         lblDefStatus.AutoSize = true;
         lblDefStatus.Font = new Font("微软雅黑", 10.5F);
         lblDefStatus.ForeColor = Color.LightGray;
-        lblDefStatus.Location = new Point(195, 148);
+        lblDefStatus.Location = new Point(293, 151);
         lblDefStatus.Name = "lblDefStatus";
         lblDefStatus.Size = new Size(70, 32);
         lblDefStatus.TabIndex = 10;
@@ -234,7 +234,7 @@ partial class AlarmManageForm
         cmbDefLevel.Font = new Font("微软雅黑", 10.5F);
         cmbDefLevel.ForeColor = Color.White;
         cmbDefLevel.Items.AddRange(new object[] { "1 低", "2 中", "3 高" });
-        cmbDefLevel.Location = new Point(85, 145);
+        cmbDefLevel.Location = new Point(173, 140);
         cmbDefLevel.Name = "cmbDefLevel";
         cmbDefLevel.Size = new Size(105, 39);
         cmbDefLevel.TabIndex = 9;
@@ -244,7 +244,7 @@ partial class AlarmManageForm
         lblDefLevel.AutoSize = true;
         lblDefLevel.Font = new Font("微软雅黑", 10.5F);
         lblDefLevel.ForeColor = Color.LightGray;
-        lblDefLevel.Location = new Point(20, 148);
+        lblDefLevel.Location = new Point(79, 147);
         lblDefLevel.Name = "lblDefLevel";
         lblDefLevel.Size = new Size(70, 32);
         lblDefLevel.TabIndex = 8;
@@ -256,7 +256,7 @@ partial class AlarmManageForm
         txtDefAddr.BorderStyle = BorderStyle.FixedSingle;
         txtDefAddr.Font = new Font("微软雅黑", 10.5F);
         txtDefAddr.ForeColor = Color.White;
-        txtDefAddr.Location = new Point(260, 95);
+        txtDefAddr.Location = new Point(381, 92);
         txtDefAddr.Name = "txtDefAddr";
         txtDefAddr.Size = new Size(155, 40);
         txtDefAddr.TabIndex = 7;
@@ -266,7 +266,7 @@ partial class AlarmManageForm
         lblDefAddr.AutoSize = true;
         lblDefAddr.Font = new Font("微软雅黑", 10.5F);
         lblDefAddr.ForeColor = Color.LightGray;
-        lblDefAddr.Location = new Point(195, 98);
+        lblDefAddr.Location = new Point(292, 94);
         lblDefAddr.Name = "lblDefAddr";
         lblDefAddr.Size = new Size(70, 32);
         lblDefAddr.TabIndex = 6;
@@ -278,7 +278,7 @@ partial class AlarmManageForm
         txtDefTag.BorderStyle = BorderStyle.FixedSingle;
         txtDefTag.Font = new Font("微软雅黑", 10.5F);
         txtDefTag.ForeColor = Color.White;
-        txtDefTag.Location = new Point(85, 95);
+        txtDefTag.Location = new Point(173, 92);
         txtDefTag.Name = "txtDefTag";
         txtDefTag.Size = new Size(100, 40);
         txtDefTag.TabIndex = 5;
@@ -288,7 +288,7 @@ partial class AlarmManageForm
         lblDefTag.AutoSize = true;
         lblDefTag.Font = new Font("微软雅黑", 10.5F);
         lblDefTag.ForeColor = Color.LightGray;
-        lblDefTag.Location = new Point(20, 98);
+        lblDefTag.Location = new Point(79, 93);
         lblDefTag.Name = "lblDefTag";
         lblDefTag.Size = new Size(70, 32);
         lblDefTag.TabIndex = 4;
@@ -300,7 +300,7 @@ partial class AlarmManageForm
         txtDefDesc.BorderStyle = BorderStyle.FixedSingle;
         txtDefDesc.Font = new Font("微软雅黑", 10.5F);
         txtDefDesc.ForeColor = Color.White;
-        txtDefDesc.Location = new Point(260, 45);
+        txtDefDesc.Location = new Point(381, 37);
         txtDefDesc.Name = "txtDefDesc";
         txtDefDesc.Size = new Size(155, 40);
         txtDefDesc.TabIndex = 3;
@@ -310,7 +310,7 @@ partial class AlarmManageForm
         lblDefDesc.AutoSize = true;
         lblDefDesc.Font = new Font("微软雅黑", 10.5F);
         lblDefDesc.ForeColor = Color.LightGray;
-        lblDefDesc.Location = new Point(195, 48);
+        lblDefDesc.Location = new Point(292, 39);
         lblDefDesc.Name = "lblDefDesc";
         lblDefDesc.Size = new Size(70, 32);
         lblDefDesc.TabIndex = 2;
@@ -322,7 +322,7 @@ partial class AlarmManageForm
         txtDefCode.BorderStyle = BorderStyle.FixedSingle;
         txtDefCode.Font = new Font("微软雅黑", 10.5F);
         txtDefCode.ForeColor = Color.White;
-        txtDefCode.Location = new Point(85, 45);
+        txtDefCode.Location = new Point(173, 39);
         txtDefCode.Name = "txtDefCode";
         txtDefCode.Size = new Size(100, 40);
         txtDefCode.TabIndex = 1;
@@ -332,7 +332,7 @@ partial class AlarmManageForm
         lblDefCode.AutoSize = true;
         lblDefCode.Font = new Font("微软雅黑", 10.5F);
         lblDefCode.ForeColor = Color.LightGray;
-        lblDefCode.Location = new Point(20, 48);
+        lblDefCode.Location = new Point(79, 41);
         lblDefCode.Name = "lblDefCode";
         lblDefCode.Size = new Size(70, 32);
         lblDefCode.TabIndex = 0;
@@ -362,7 +362,7 @@ partial class AlarmManageForm
         dgvDef.RowTemplate.DefaultCellStyle.BackColor = Color.FromArgb(40, 45, 65);
         dgvDef.RowTemplate.DefaultCellStyle.ForeColor = Color.White;
         dgvDef.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvDef.Size = new Size(487, 425);
+        dgvDef.Size = new Size(593, 425);
         dgvDef.TabIndex = 1;
         dgvDef.SelectionChanged += dgvDef_SelectionChanged;
         // 
@@ -382,7 +382,7 @@ partial class AlarmManageForm
         colDefCode.MinimumWidth = 9;
         colDefCode.Name = "colDefCode";
         colDefCode.ReadOnly = true;
-        colDefCode.Width = 200;
+        colDefCode.Width = 300;
         // 
         // colDefDesc
         // 
@@ -439,7 +439,7 @@ partial class AlarmManageForm
         tabRight.Location = new Point(0, 0);
         tabRight.Name = "tabRight";
         tabRight.SelectedIndex = 0;
-        tabRight.Size = new Size(1007, 822);
+        tabRight.Size = new Size(901, 822);
         tabRight.TabIndex = 0;
         // 
         // tabActive
@@ -450,7 +450,7 @@ partial class AlarmManageForm
         tabActive.Location = new Point(4, 39);
         tabActive.Name = "tabActive";
         tabActive.Padding = new Padding(5);
-        tabActive.Size = new Size(999, 779);
+        tabActive.Size = new Size(893, 779);
         tabActive.TabIndex = 0;
         tabActive.Text = "实时报警";
         // 
@@ -478,7 +478,7 @@ partial class AlarmManageForm
         dgvActive.RowTemplate.DefaultCellStyle.BackColor = Color.FromArgb(40, 45, 65);
         dgvActive.RowTemplate.DefaultCellStyle.ForeColor = Color.White;
         dgvActive.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvActive.Size = new Size(989, 729);
+        dgvActive.Size = new Size(883, 729);
         dgvActive.TabIndex = 0;
         // 
         // colActId
@@ -497,7 +497,7 @@ partial class AlarmManageForm
         colActCode.MinimumWidth = 9;
         colActCode.Name = "colActCode";
         colActCode.ReadOnly = true;
-        colActCode.Width = 200;
+        colActCode.Width = 300;
         // 
         // colActDesc
         // 
@@ -544,7 +544,7 @@ partial class AlarmManageForm
         panelActBtns.Dock = DockStyle.Top;
         panelActBtns.Location = new Point(5, 5);
         panelActBtns.Name = "panelActBtns";
-        panelActBtns.Size = new Size(989, 40);
+        panelActBtns.Size = new Size(883, 40);
         panelActBtns.TabIndex = 1;
         // 
         // btnAckAll
@@ -642,7 +642,7 @@ partial class AlarmManageForm
         colHistCode.MinimumWidth = 9;
         colHistCode.Name = "colHistCode";
         colHistCode.ReadOnly = true;
-        colHistCode.Width = 200;
+        colHistCode.Width = 300;
         // 
         // colHistDesc
         // 
@@ -914,7 +914,7 @@ partial class AlarmManageForm
         ClientSize = new Size(1503, 822);
         Controls.Add(splitMain);
         Name = "AlarmManageForm";
-        Text = "报警管理";
+        Text = "液滴实验报警管理";
         Load += AlarmManageForm_Load;
         splitMain.Panel1.ResumeLayout(false);
         splitMain.Panel2.ResumeLayout(false);

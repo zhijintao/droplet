@@ -6,7 +6,7 @@ using WinFormsAI.Entities;
 namespace WinFormsAI.Forms;
 
 /// <summary>
-/// 用户管理窗体：用户增删改、角色分配、启用/禁用
+/// 液滴实验用户管理窗体：液滴实验系统用户增删改、角色分配、启用/禁用
 /// </summary>
 public partial class UserManageForm : Form
 {
@@ -16,7 +16,7 @@ public partial class UserManageForm : Form
     public UserManageForm()
     {
         InitializeComponent();
-        Text = "用户管理";
+        Text = "液滴实验用户管理";
         StartPosition = FormStartPosition.CenterScreen;
         WindowState = FormWindowState.Maximized;
     }

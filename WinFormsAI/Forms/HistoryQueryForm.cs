@@ -5,7 +5,7 @@ using WinFormsAI.Entities;
 namespace WinFormsAI.Forms;
 
 /// <summary>
-/// 历史数据查询窗体：按时间段 + 点位分页查询 DataGridView
+/// 液滴实验历史数据查询窗体：按时间段 + 液滴实验点位分页查询实验数据
 /// </summary>
 public partial class HistoryQueryForm : Form
 {
@@ -18,7 +18,7 @@ public partial class HistoryQueryForm : Form
     public HistoryQueryForm()
     {
         InitializeComponent();
-        Text = "历史数据查询";
+        Text = "液滴实验历史数据查询";
         WindowState = FormWindowState.Maximized;
     }
 
@@ -114,8 +114,8 @@ public partial class HistoryQueryForm : Form
 
     private void btnExport_Click(object sender, EventArgs e)
     {
-        // 简单导出当前页到 CSV
-        using var sfd = new SaveFileDialog { Filter = "CSV 文件|*.csv", FileName = $"历史数据_{DateTime.Now:yyyyMMddHHmmss}.csv" };
+        // 导出液滴实验历史数据到 CSV
+        using var sfd = new SaveFileDialog { Filter = "CSV 文件|*.csv", FileName = $"液滴实验历史数据_{DateTime.Now:yyyyMMddHHmmss}.csv" };
         if (sfd.ShowDialog() != DialogResult.OK) return;
         try
         {
