@@ -1,5 +1,6 @@
 using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.WinForms;
 using SkiaSharp;
 using System.Collections.ObjectModel;
@@ -29,6 +30,7 @@ public partial class RealtimeTrendForm : Form
     };
 
     private int _tick = 0;
+    private int _sampleCount = 0;
     private readonly Random _rnd = new();
 
     private LineSeries<double> _tempSeries;
@@ -95,103 +97,112 @@ public partial class RealtimeTrendForm : Form
         chartTemp.XAxes = new[] { new Axis
         {
             Name = "采样点",
-            Labels = new List<string>(),
-            TextSize = 14,
+            //Labels = new List<string>(),
+            TextSize = 24,
+            NamePaint = new SolidColorPaint(SKColors.White),
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
-            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
-            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
+            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
+            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White)
         } };
         chartTemp.YAxes = new[] { new Axis
         {
             Name = "温度(℃)",
-            TextSize = 14,
+            TextSize = 24,
             MinLimit = 0,
             MaxLimit = 100,
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
-            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
-            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
+            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
+            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White)
         } };
         chartTemp.LegendPosition = LiveChartsCore.Measure.LegendPosition.Top;
         chartTemp.LegendTextSize = 24;
         chartTemp.BackColor = Color.FromArgb(30, 40, 60);
+        chartTemp.LegendTextPaint = new SolidColorPaint(SKColors.White);
 
         chartPress.Series = new ISeries[] { _pressSeries };
         chartPress.XAxes = new[] { new Axis
         {
             Name = "采样点",
-            Labels = new List<string>(),
-            TextSize = 14,
+            //Labels = new List<string>(),
+            TextSize = 24,
+            NamePaint = new SolidColorPaint(SKColors.White),
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
-            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
-            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
+            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
+            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White)
         } };
         chartPress.YAxes = new[] { new Axis
         {
             Name = "压力(MPa)",
-            TextSize = 14,
+            TextSize = 24,
             MinLimit = 0,
             MaxLimit = 5,
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
-            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
-            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
+            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
+            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White)
         } };
         chartPress.LegendPosition = LiveChartsCore.Measure.LegendPosition.Top;
         chartPress.LegendTextSize = 24;
         chartPress.BackColor = Color.FromArgb(30, 40, 60);
+        chartPress.LegendTextPaint = new SolidColorPaint(SKColors.White);
 
         chartFlow.Series = new ISeries[] { _flowSeries };
         chartFlow.XAxes = new[] { new Axis
         {
             Name = "采样点",
-            Labels = new List<string>(),
-            TextSize = 14,
+            //Labels = new List<string>(),
+            TextSize = 24,
+            NamePaint = new SolidColorPaint(SKColors.White),
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
-            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
-            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
+            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
+            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White)
         } };
         chartFlow.YAxes = new[] { new Axis
         {
             Name = "流量(L/min)",
-            TextSize = 14,
+            TextSize = 24,
             MinLimit = 0,
             MaxLimit = 10,
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
-            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
-            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
+            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
+            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White)
         } };
         chartFlow.LegendPosition = LiveChartsCore.Measure.LegendPosition.Top;
         chartFlow.LegendTextSize = 24;
         chartFlow.BackColor = Color.FromArgb(30, 40, 60);
+        chartFlow.LegendTextPaint = new SolidColorPaint(SKColors.White);
 
         chartLevel.Series = new ISeries[] { _levelSeries };
         chartLevel.XAxes = new[] { new Axis
         {
             Name = "采样点",
-            Labels = new List<string>(),
-            TextSize = 14,
+            //Labels = new List<string>(),
+            TextSize = 24,
+            NamePaint = new SolidColorPaint(SKColors.White),
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
-            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
-            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
+            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
+            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White)
         } };
         chartLevel.YAxes = new[] { new Axis
         {
             Name = "液位(%)",
-            TextSize = 14,
+            TextSize = 24,
             MinLimit = 0,
             MaxLimit = 100,
             LabelsPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
-            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray),
-            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.LightGray)
+            TicksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White),
+            SubticksPaint = new LiveChartsCore.SkiaSharpView.Painting.SolidColorPaint(SKColors.White)
         } };
         chartLevel.LegendPosition = LiveChartsCore.Measure.LegendPosition.Top;
         chartLevel.LegendTextSize = 24;
         chartLevel.BackColor = Color.FromArgb(30, 40, 60);
+        chartLevel.LegendTextPaint = new SolidColorPaint(SKColors.White);
     }
 
     private void RefreshData()
     {
         _tick++;
         double t = 0, p = 0, f = 0, l = 0;
+        bool hasData = false;
 
         try
         {
@@ -201,6 +212,7 @@ public partial class RealtimeTrendForm : Form
                 p = Simulate(_tags[1].Code);
                 f = Simulate(_tags[2].Code);
                 l = Simulate(_tags[3].Code);
+                hasData = true;
             }
             else if (Global.PlcService != null && Global.PlcService.IsConnected)
             {
@@ -208,6 +220,7 @@ public partial class RealtimeTrendForm : Form
                 p = Global.PlcService.ReadFloat(_tags[1].Address).Content;
                 f = Global.PlcService.ReadFloat(_tags[2].Address).Content;
                 l = Global.PlcService.ReadFloat(_tags[3].Address).Content;
+                hasData = true;
             }
         }
         catch (Exception ex)
@@ -219,8 +232,13 @@ public partial class RealtimeTrendForm : Form
                 p = Simulate(_tags[1].Code);
                 f = Simulate(_tags[2].Code);
                 l = Simulate(_tags[3].Code);
+                hasData = true;
             }
         }
+
+        if (!hasData) return;
+
+        _sampleCount++;
 
         UpdateCollection(_temp, t);
         UpdateCollection(_press, p);
@@ -253,15 +271,25 @@ public partial class RealtimeTrendForm : Form
     private void UpdateChartXLabels(CartesianChart chart)
     {
         var xAxis = chart.XAxes.FirstOrDefault() as Axis;
-        if (xAxis?.Labels is List<string> xLabels)
+        if (xAxis != null)
         {
-            xLabels.Clear();
-            int count = _temp.Count;
-            for (int i = 0; i < count; i += 10)
-            {
-                xLabels.Add((i - count + POINTS).ToString());
-            }
+            xAxis.Labeler = value => (value % 5 == 0) ? value.ToString("F0") : "";
         }
+        //var xAxis = chart.XAxes.FirstOrDefault() as Axis;
+        //if (xAxis != null)
+        //{
+        //    if (_sampleCount <= POINTS)
+        //    {
+        //        xAxis.MinLimit = 0;
+        //        xAxis.MaxLimit = POINTS;
+        //    }
+        //    else
+        //    {
+        //        // 数据填满 120 个点后，视窗随实际采样数精准向右平移
+        //        xAxis.MinLimit = _sampleCount - POINTS;
+        //        xAxis.MaxLimit = _sampleCount;
+        //    }
+        //}
     }
 
     private double Simulate(string code)

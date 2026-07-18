@@ -17,6 +17,7 @@ public partial class DashboardForm : Form
     private static readonly NLog.Logger _logger = NLog.LogManager.GetLogger("Operation");
 
     private int _tick = 0;
+    private int _sampleCount = 0;
     private readonly Random _rnd = new();
 
     private readonly ObservableCollection<double> _tempHistory = new();
@@ -69,10 +70,11 @@ public partial class DashboardForm : Form
         cartesianChart.Series = new ISeries[] { tempSeries };
         cartesianChart.XAxes = new[] { new Axis
         {
-            Name = "时间",
-            Labels = new List<string>(),
+            Name = "采样点",
+            //Labels = new List<string>(),
             LabelsRotation = 0,
             TextSize = 24,
+            NamePaint = new SolidColorPaint(SKColors.White),
             LabelsPaint = new SolidColorPaint(SKColors.White),
             TicksPaint = new SolidColorPaint(SKColors.LightGray),
             SubticksPaint = new SolidColorPaint(SKColors.LightGray)
@@ -101,6 +103,7 @@ public partial class DashboardForm : Form
         {
             double temp = 0, press = 0, flow = 0, level = 0;
             bool motor = false, estop = false;
+            bool hasData = false;
 
             if (Global.UseMockData)
             {
@@ -110,6 +113,7 @@ public partial class DashboardForm : Form
                 level = 60 + 15 * Math.Sin(_tick * 0.03) + _rnd.Next(-3, 4);
                 motor = true;
                 estop = false;
+                hasData = true;
             }
             else if (Global.PlcService != null && Global.PlcService.IsConnected)
             {
@@ -119,6 +123,7 @@ public partial class DashboardForm : Form
                 level = Global.PlcService.ReadFloat("DB1.DBD12").Content;
                 motor = Global.PlcService.ReadBool("M10.2").Content;
                 estop = Global.PlcService.ReadBool("M10.3").Content;
+                hasData = true;
             }
 
             lblClock.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
@@ -157,7 +162,10 @@ public partial class DashboardForm : Form
             SetLed(ledEstop, !estop, estop ? Color.Red : Color.LimeGreen);
             SetLed(ledPlc, Global.PlcService?.IsConnected ?? false, (Global.PlcService?.IsConnected ?? false) ? Color.LimeGreen : Color.Red);
 
-            UpdateTempChart(temp);
+            if (hasData)
+            {
+                UpdateTempChart(temp);
+            }
         }
         catch (Exception ex)
         {
@@ -167,16 +175,19 @@ public partial class DashboardForm : Form
 
     private void UpdateTempChart(double temp)
     {
+        _sampleCount++;
         _tempHistory.Add(temp);
         if (_tempHistory.Count > 50) _tempHistory.RemoveAt(0);
 
         var xAxis = cartesianChart.XAxes.FirstOrDefault() as Axis;
-        if (xAxis?.Labels is List<string> xLabels)
-        {
-            xLabels.Clear();
-            for (int i = 0; i < _tempHistory.Count; i++)
-                xLabels.Add((i - _tempHistory.Count + 50).ToString());
-        }
+        xAxis.Labeler = value => (value % 5 == 0) ? value.ToString("F0") : "";
+        //if (xAxis?.Labels is List<string> xLabels)
+        //{
+        //    xLabels.Clear();
+        //    int startIdx = Math.Max(0, _sampleCount - _tempHistory.Count);
+        //    for (int i = 0; i < _tempHistory.Count; i += 10)
+        //        xLabels.Add((startIdx + i).ToString());
+        //}
     }
 
     private void SetLed(Panel led, bool on, Color onColor)
